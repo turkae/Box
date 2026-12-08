@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.google.ai.edge.gallery.whisper"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = "27.2.12479018"
 
     defaultConfig {
