@@ -30,7 +30,9 @@ plugins {
 
 android {
   namespace = "com.google.ai.edge.gallery"
-  compileSdk = 37
+  compileSdk {
+    version = release(37) { minorApiLevel = 1 }
+  }
 
   defaultConfig {
     applicationId = "com.box.gallery"
@@ -155,6 +157,5 @@ tasks.configureEach {
 kotlin {
   compilerOptions {
     jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-    freeCompilerArgs.add("-Xcontext-receivers")
   }
 }

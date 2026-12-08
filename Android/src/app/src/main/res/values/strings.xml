@@ -68,7 +68,7 @@
   <string name="delete_benchmark_result_dialog_content">Kıyaslama sonucunu silmek istediğinizden emin misiniz?</string>
   <string name="error">Hata</string>
   <string name="confirm_delete_model_dialog_title">İndirmeyi sil</string>
-  <string name="confirm_delete_model_dialog_content">İndirilen "%s" modelini silmek istediğinizden emin misiniz?</string>
+  <string name="confirm_delete_model_dialog_content">İndirilen \"%s\" modelini silmek istediğinizden emin misiniz?</string>
   <string name="conversation_reset_message">Konuşma sıfırlandı</string>
   <string name="engin_reset_message">Motor sıfırlandı</string>
   <string name="chat_agent_agent_name">Ajan</string>
@@ -133,8 +133,8 @@
   <string name="model_not_downloaded_msg">Model henüz indirilmedi</string>
   <string name="name">Ad</string>
   <string name="no_cutouts_collected">Toplanan kesit yok</string>
-  <string name="notification_content_fail">"%s" modeli indirilemedi</string>
-  <string name="notification_content_success">"%s" modeli indirildi</string>
+  <string name="notification_content_fail">\"%s\" modeli indirilemedi</string>
+  <string name="notification_content_success">\"%s\" modeli indirildi</string>
   <string name="notification_title_fail">Model indirme başarısız</string>
   <string name="notification_title_success">Model indirme başarılı</string>
   <string name="ok">Tamam</string>
@@ -145,7 +145,7 @@
   <string name="replace">Değiştir</string>
   <string name="results">Sonuçlar</string>
   <string name="reset">Sıfırla</string>
-  <string name="reset_note">"Sıfırla"ya dokunmak yalnızca LiteRT-LM motorunu sıfırlar. Oyun ilerlemeniz etkilenmez.</string>
+  <string name="reset_note">\"Sıfırla\"ya dokunmak yalnızca LiteRT-LM motorunu sıfırlar. Oyun ilerlemeniz etkilenmez.</string>
   <string name="resetting_engine">Motor sıfırlanıyor...</string>
   <string name="restore_default">Varsayılana döndür</string>
   <string name="reinitializing_description">Oyun ilerlemeniz etkilenmez</string>
@@ -185,7 +185,7 @@
   <string name="unsupported_action">Desteklenmeyen eylem</string>
   <string name="set_screen_brightness_message">Ekran parlaklığını %%%1$d olarak ayarladım.</string>
   <string name="set_timer_message">Zamanlayıcıyı %1$d saniyeye ayarlıyorum.</string>
-  <string name="add_calendar_event_message">"Ekip toplantısı (10:00-11:00)" etkinliğini takviminize ekliyorum.</string>
+  <string name="add_calendar_event_message">\"Ekip toplantısı (10:00-11:00)\" etkinliğini takviminize ekliyorum.</string>
   <string name="take_picture_message">Kamera uygulamasını açıyorum.</string>
   <string name="mobile_actions_title">Mobil Eylemler</string>
   <string name="mobile_actions_description">Cihazınızı basit komutlarla kontrol edin</string>
@@ -249,7 +249,7 @@
   <string name="add_skill_option_skill_creator_description">Uygulama içinde sıfırdan bir beceri oluşturun</string>
   <string name="add_skill_from_url_dialog_title">URL\'den beceri ekle</string>
   <string name="add_skill_dialog_title_from_local_import">Yerel beceri içe aktar</string>
-  <string name="add_skill_dialog_subtitle_from_local_import">Lütfen önce beceri dizininin tamamını "adb push" ile /sdcard/Download klasörüne gönderin</string>
+  <string name="add_skill_dialog_subtitle_from_local_import">Lütfen önce beceri dizininin tamamını \"adb push\" ile /sdcard/Download klasörüne gönderin</string>
   <string name="add_skill_manual_input_sheet_title">Beceri oluştur</string>
   <string name="agent_skills">Ajan Becerileri</string>
   <string name="agent_skills_description">Farklı becerileri yükleyerek veya kendi becerilerinizi oluşturarak uzmanlaşmış, üst düzey akıl yürütmeyi kullanın.\n\nAjan Becerilerini iş başında görmek için aşağıdaki örnek istemlerden birine dokunmayı deneyin!</string>
