@@ -73,7 +73,7 @@ fun ImageGenScreen(
 
     LaunchedEffect(uiState.imageSaved) {
         if (uiState.imageSaved) {
-            snackbarHostState.showSnackbar("Saved to Pictures/LocalDiffusion")
+            snackbarHostState.showSnackbar("Resimler/LocalDiffusion konumuna kaydedildi")
             viewModel.clearSavedFlag()
         }
     }
@@ -102,7 +102,7 @@ fun ImageGenScreen(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Icon(Icons.Outlined.FileOpen, contentDescription = null)
-                        Text("  Import GGUF model", fontWeight = FontWeight.SemiBold)
+                        Text("  GGUF modeli içe aktar", fontWeight = FontWeight.SemiBold)
                     }
                     return@Column
                 }
@@ -115,7 +115,7 @@ fun ImageGenScreen(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Icon(Icons.Outlined.Download, contentDescription = null)
-                        Text("  Save to Gallery", fontWeight = FontWeight.SemiBold)
+                        Text("  Galeriye kaydet", fontWeight = FontWeight.SemiBold)
                     }
                 } else if (!uiState.isGenerating) {
                     EmptyImagePlaceholder()
@@ -142,8 +142,8 @@ fun ImageGenScreen(
         OutlinedTextField(
             value = uiState.prompt,
             onValueChange = viewModel::updatePrompt,
-            label = { Text("Prompt") },
-            placeholder = { Text("A photorealistic cat on a sofa...") },
+            label = { Text("İstem") },
+            placeholder = { Text("Kanepede fotogerçekçi bir kedi...") },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2,
             maxLines = 4,
@@ -154,7 +154,7 @@ fun ImageGenScreen(
         OutlinedTextField(
             value = uiState.negativePrompt,
             onValueChange = viewModel::updateNegativePrompt,
-            label = { Text("Negative prompt") },
+            label = { Text("Negatif istem") },
             modifier = Modifier.fillMaxWidth(),
             minLines = 1,
             maxLines = 3,
@@ -170,7 +170,7 @@ fun ImageGenScreen(
 
         // Steps slider
         SettingSlider(
-            label = "Steps",
+            label = "Adım sayısı",
             value = uiState.steps.toFloat(),
             valueRange = 1f..50f,
             displayValue = uiState.steps.toString(),
@@ -195,7 +195,7 @@ fun ImageGenScreen(
                     enabled = !uiState.isGenerating && uiState.prompt.isNotBlank(),
                 ) {
                     Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
-                    Text("  Generate", fontWeight = FontWeight.SemiBold)
+                    Text("  Oluştur", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -216,7 +216,7 @@ private fun GeneratedImageCard(bitmap: Bitmap) {
     ) {
         Image(
             bitmap = bitmap.asImageBitmap(),
-            contentDescription = "Generated image",
+            contentDescription = "Oluşturulan görsel",
             modifier = Modifier.fillMaxSize(),
         )
     }
@@ -242,7 +242,7 @@ private fun EmptyImagePlaceholder() {
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
             )
             Text(
-                "Enter a prompt and tap Generate",
+                "Bir istem girin ve Oluştur'a dokunun",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
             )
@@ -267,7 +267,7 @@ private fun GenerationProgressCard(step: Int, total: Int) {
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            if (total > 0) "Step $step / $total" else "Starting...",
+            if (total > 0) "Adım $step / $total" else "Başlatılıyor...",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -294,13 +294,13 @@ private fun ModelNotReadyPlaceholder(status: ModelInitializationStatusType?) {
             if (status == ModelInitializationStatusType.INITIALIZING) {
                 CircularProgressIndicator()
                 Text(
-                    "Loading model...",
+                    "Model yükleniyor...",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
                 Text(
-                    "Download a model to get started",
+                    "Başlamak için bir model indirin",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -344,7 +344,7 @@ private fun SizeSelector(
     enabled: Boolean,
 ) {
     Column {
-        Text("Size", style = MaterialTheme.typography.labelMedium)
+        Text("Boyut", style = MaterialTheme.typography.labelMedium)
         Spacer(modifier = Modifier.height(4.dp))
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             IMAGE_SIZE_PRESETS.forEachIndexed { index, size ->
@@ -377,7 +377,7 @@ private fun ImportingDialog(progress: Float) {
                 modifier = Modifier.size(64.dp),
             )
             Text(
-                "Importing model… ${(progress * 100).toInt()}%",
+                "Model içe aktarılıyor… %${(progress * 100).toInt()}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

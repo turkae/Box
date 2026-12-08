@@ -167,7 +167,7 @@ constructor(@ApplicationContext private val appContext: Context) : ViewModel() {
         .sendMessageAsync(Contents.of(contents))
         .catch {
           Log.e(TAG, "Failed to run inference", it)
-          onError(it.message ?: "Unknown error")
+          onError(it.message ?: "Bilinmeyen hata")
         }
         .onCompletion {
           setProcessing(processing = false)

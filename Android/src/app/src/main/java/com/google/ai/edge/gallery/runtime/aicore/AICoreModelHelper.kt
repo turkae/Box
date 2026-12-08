@@ -73,7 +73,7 @@ object AICoreModelHelper : LlmModelHelper {
     // AICore model helper requires a coroutine scope
     if (coroutineScope == null) {
       Log.e(TAG, "CoroutineScope is required for AICoreModelHelper")
-      onDone("Initialization failed: CoroutineScope is null")
+      onDone("Başlatma başarısız: CoroutineScope boş")
       return
     }
     val generativeModel = getGenerativeModel(model)
@@ -86,40 +86,40 @@ object AICoreModelHelper : LlmModelHelper {
             generativeModel.warmup()
             updateTokenLimit(model, generativeModel)
             model.instance = AICoreModelInstance(generativeModel)
-            onDone("Feature is available")
+            onDone("Özellik kullanılabilir")
           }
           FeatureStatus.DOWNLOADABLE,
           FeatureStatus.DOWNLOADING -> {
             generativeModel.download().collect { downloadStatus ->
               when (downloadStatus) {
                 is DownloadStatus.DownloadStarted -> {
-                  onDone("Downloading (${downloadStatus.bytesToDownload} bytes)")
+                  onDone("İndiriliyor (${downloadStatus.bytesToDownload} bayt)")
                 }
                 is DownloadStatus.DownloadProgress -> {
-                  onDone("Downloading (${downloadStatus.totalBytesDownloaded} bytes)")
+                  onDone("İndiriliyor (${downloadStatus.totalBytesDownloaded} bayt)")
                 }
                 is DownloadStatus.DownloadFailed -> {
-                  onDone("Download failed: ${downloadStatus.e.message}")
+                  onDone("İndirme başarısız: ${downloadStatus.e.message}")
                 }
                 is DownloadStatus.DownloadCompleted -> {
                   generativeModel.warmup()
                   updateTokenLimit(model, generativeModel)
                   model.instance = AICoreModelInstance(generativeModel)
-                  onDone("Download completed")
+                  onDone("İndirme tamamlandı")
                 }
               }
             }
           }
           FeatureStatus.UNAVAILABLE -> {
-            onDone("Feature is unavailable on this device.")
+            onDone("Özellik bu cihazda kullanılamıyor.")
           }
           else -> {
-            onDone("Unknown feature status: $status")
+            onDone("Bilinmeyen özellik durumu: $status")
           }
         }
       } catch (e: Exception) {
         Log.e(TAG, "Initialization failed", e)
-        onDone(cleanUpMediapipeTaskErrorMessage(e.message ?: "Unknown error"))
+        onDone(cleanUpMediapipeTaskErrorMessage(e.message ?: "Bilinmeyen hata"))
       }
     }
   }
@@ -154,7 +154,7 @@ object AICoreModelHelper : LlmModelHelper {
                   onProgress(downloadStatus.totalBytesDownloaded, totalBytesToDownload)
                 }
                 is DownloadStatus.DownloadFailed -> {
-                  onError(downloadStatus.e.message ?: "Unknown download error")
+                  onError(downloadStatus.e.message ?: "Bilinmeyen indirme hatası")
                 }
                 is DownloadStatus.DownloadCompleted -> {
                   onDone()
@@ -163,15 +163,15 @@ object AICoreModelHelper : LlmModelHelper {
             }
           }
           FeatureStatus.UNAVAILABLE -> {
-            onError("AICore model is unavailable on this device.")
+            onError("AICore modeli bu cihazda kullanılamıyor.")
           }
           else -> {
-            onError("Unknown feature status: $status")
+            onError("Bilinmeyen özellik durumu: $status")
           }
         }
       } catch (e: Exception) {
         Log.e(TAG, "Download failed", e)
-        onError(cleanUpMediapipeTaskErrorMessage(e.message ?: "Unknown error"))
+        onError(cleanUpMediapipeTaskErrorMessage(e.message ?: "Bilinmeyen hata"))
       }
     }
   }
@@ -241,12 +241,12 @@ object AICoreModelHelper : LlmModelHelper {
   ) {
     val instance = model.instance as? AICoreModelInstance
     if (instance == null) {
-      onError("AICore model instance is not initialized.")
+      onError("AICore model örneği başlatılmadı.")
       return
     }
     if (coroutineScope == null) {
       Log.e(TAG, "CoroutineScope is required for AICoreModelHelper inference")
-      onError("Inference failed: CoroutineScope is null")
+      onError("Çıkarım başarısız: CoroutineScope boş")
       return
     }
 
@@ -329,7 +329,7 @@ object AICoreModelHelper : LlmModelHelper {
       // Skip invoking resultListener to avoid ambiguous cancellation state
     } catch (e: Exception) {
       Log.e(TAG, "onError", e)
-      onError("Error: ${e.message}")
+      onError("Hata: ${e.message}")
     }
   }
 

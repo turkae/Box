@@ -80,16 +80,16 @@ fun MobileActionsChallengeDialog(
       )
       val instructions = buildAnnotatedString {
         append("1. ")
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("On your computer") }
-        append(", open ")
-        append(buildTrackableUrlAnnotatedString(url = guideUrl, linkText = "this guide"))
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Bilgisayarınızda") }
+        append(", şunu açın: ")
+        append(buildTrackableUrlAnnotatedString(url = guideUrl, linkText = "bu kılavuz"))
         append(
-          "\n2. Follow the instructions to fine tune the model and convert it to .litertlm format."
+          "\n2. Modeli ince ayarlamak ve .litertlm biçimine dönüştürmek için yönergeleri izleyin."
         )
-        append("\n3. Transfer the file to this phone.")
-        append("\n4. Tap ")
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Load Model") }
-        append(" below to unlock the demo.")
+        append("\n3. Dosyayı bu telefona aktarın.")
+        append("\n4. Aşağıdaki ")
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Modeli Yükle") }
+        append(" düğmesine dokunarak demonun kilidini açın.")
       }
       Text(
         text = instructions,

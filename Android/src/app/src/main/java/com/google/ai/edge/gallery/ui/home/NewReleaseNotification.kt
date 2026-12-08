@@ -113,7 +113,7 @@ fun NewReleaseNotification() {
           .padding(4.dp),
     ) {
       Text(
-        "New release $newReleaseVersion available",
+        "Yeni sürüm $newReleaseVersion mevcut",
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(start = 12.dp),
       )
@@ -123,7 +123,7 @@ fun NewReleaseNotification() {
       ) {
         ClickableLink(
           url = newReleaseUrl,
-          linkText = "View",
+          linkText = "Görüntüle",
           icon = Icons.AutoMirrored.Rounded.OpenInNew,
         )
       }

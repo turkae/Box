@@ -275,7 +275,7 @@ fun DownloadAndTryButton(
           } else if (firstResponseCode < 0) {
             checkingToken = false
             downloadStarted = false
-            Log.e(TAG, "Unknown network error")
+            Log.e(TAG, "Bilinmeyen ağ hatası")
             showErrorDialog = true
             return@launch
           }
@@ -516,9 +516,9 @@ fun DownloadAndTryButton(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.padding(horizontal = 16.dp),
       ) {
-        Text("Acknowledge user agreement", style = MaterialTheme.typography.titleLarge)
+        Text("Kullanıcı sözleşmesini onaylayın", style = MaterialTheme.typography.titleLarge)
         Text(
-          "This is a gated model. Please click the button below to view and agree to the user agreement. After accepting, simply close that tab to proceed with the model download.",
+          "Bu model erişime kısıtlı bir modeldir. Kullanıcı sözleşmesini görüntülemek ve kabul etmek için lütfen aşağıdaki düğmeye tıklayın. Kabul ettikten sonra model indirmeye devam etmek için o sekmeyi kapatmanız yeterlidir.",
           style = MaterialTheme.typography.bodyMedium,
           modifier = Modifier.padding(vertical = 16.dp),
         )
@@ -538,7 +538,7 @@ fun DownloadAndTryButton(
             showAgreementAckSheet = false
           }
         ) {
-          Text("Open user agreement")
+          Text("Kullanıcı sözleşmesini aç")
         }
       }
     }
@@ -553,10 +553,10 @@ fun DownloadAndTryButton(
           tint = MaterialTheme.colorScheme.error,
         )
       },
-      title = { Text("Unknown network error") },
-      text = { Text("Please check your internet connection.") },
+      title = { Text("Bilinmeyen ağ hatası") },
+      text = { Text("Lütfen internet bağlantınızı kontrol edin.") },
       onDismissRequest = { showErrorDialog = false },
-      confirmButton = { TextButton(onClick = { showErrorDialog = false }) { Text("Close") } },
+      confirmButton = { TextButton(onClick = { showErrorDialog = false }) { Text("Kapat") } },
     )
   }
 

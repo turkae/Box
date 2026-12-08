@@ -93,7 +93,7 @@ fun ModelDownloadingAnimation(
             totalSize = model.totalBytes
           }
           sizeLabel =
-            "${curDownloadStatus.receivedBytes.humanReadableSize(extraDecimalForGbAndAbove = true)} of ${totalSize.humanReadableSize()}"
+            "${curDownloadStatus.receivedBytes.humanReadableSize(extraDecimalForGbAndAbove = true)} / ${totalSize.humanReadableSize()}"
           if (curDownloadStatus.bytesPerSecond > 0) {
             sizeLabel = "$sizeLabel · ${curDownloadStatus.bytesPerSecond.humanReadableSize()} / s"
             if (curDownloadStatus.remainingMs >= 0) {
@@ -112,7 +112,7 @@ fun ModelDownloadingAnimation(
         }
         // Status for unzipping.
         else if (curDownloadStatus.status == ModelDownloadStatusType.UNZIPPING) {
-          sizeLabel = "Unzipping..."
+          sizeLabel = "Arşivden çıkarılıyor..."
         }
         Text(
           sizeLabel,

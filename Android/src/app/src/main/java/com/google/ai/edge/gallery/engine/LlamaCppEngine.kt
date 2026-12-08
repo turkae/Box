@@ -154,7 +154,7 @@ class LlamaCppEngine {
     ) {
         stateLock.withLock {
             if (!isModelLoaded.get()) {
-                onError(IllegalStateException("Model not loaded"))
+                onError(IllegalStateException("Model yüklenmedi"))
                 return
             }
 
@@ -268,7 +268,7 @@ class LlamaCppEngine {
         return if (isModelLoaded.get()) {
             instance.benchModel(pp, tg, pl, nr)
         } else {
-            "Model not loaded"
+            "Model yüklenmedi"
         }
     }
 

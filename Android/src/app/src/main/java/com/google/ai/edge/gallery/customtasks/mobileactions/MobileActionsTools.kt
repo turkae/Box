@@ -23,7 +23,7 @@ import com.google.ai.edge.litertlm.ToolSet
 private const val TAG = "AGMATools"
 
 class MobileActionsTools(val onFunctionCalled: (Action) -> Unit) : ToolSet {
-  @Tool(description = "Turn on flashlight")
+  @Tool(description = "El fenerini aç")
   fun turnOnFlashlight(): Map<String, String> {
     Log.d(TAG, "turn on flashlight")
 
@@ -182,18 +182,18 @@ class MobileActionsTools(val onFunctionCalled: (Action) -> Unit) : ToolSet {
     return mapOf("result" to "success", "url" to url)
   }
 
-  @Tool(description = "Open Bluetooth settings")
+  @Tool(description = "Bluetooth ayarlarını aç")
   fun openBluetoothSettings(): Map<String, String> {
-    Log.d(TAG, "Open Bluetooth settings")
+    Log.d(TAG, "Bluetooth ayarlarını aç")
 
     onFunctionCalled(OpenBluetoothSettingsAction())
 
     return mapOf("result" to "success")
   }
 
-  @Tool(description = "Open sound settings")
+  @Tool(description = "Ses ayarlarını aç")
   fun openSoundSettings(): Map<String, String> {
-    Log.d(TAG, "Open sound settings")
+    Log.d(TAG, "Ses ayarlarını aç")
 
     onFunctionCalled(OpenSoundSettingsAction())
 

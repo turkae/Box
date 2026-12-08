@@ -507,7 +507,7 @@ open class LlmChatViewModelBase() : ChatViewModel() {
           // Add a warning message for re-initializing the session.
           addMessage(
             model = model,
-            message = ChatMessageWarning(content = "Session re-initialized"),
+            message = ChatMessageWarning(content = "Oturum yeniden başlatıldı"),
           )
         },
       )

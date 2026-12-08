@@ -479,7 +479,7 @@ fun HomeScreen(
                       modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("New Chat", maxLines = 1)
+                    Text("Yeni Sohbet", maxLines = 1)
                   }
                   FilledTonalButton(
                     onClick = navigateToChatHistory,
@@ -491,7 +491,7 @@ fun HomeScreen(
                       modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("History", maxLines = 1)
+                    Text("Geçmiş", maxLines = 1)
                   }
                   FilledTonalButton(
                     onClick = onImportModelClicked,
@@ -505,7 +505,7 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Column {
-                      Text("Import", maxLines = 1)
+                      Text("İçe aktar", maxLines = 1)
                       Text(
                         "GGUF · LiteRT",
                         style = MaterialTheme.typography.labelSmall,
@@ -588,14 +588,14 @@ fun HomeScreen(
         )
       },
       title = { Text(uiState.loadingModelAllowlistError) },
-      text = { Text("Please check your internet connection and try again later.") },
+      text = { Text("Lütfen internet bağlantınızı kontrol edin ve daha sonra tekrar deneyin.") },
       onDismissRequest = { modelManagerViewModel.loadModelAllowlist() },
       confirmButton = {
-        TextButton(onClick = { modelManagerViewModel.loadModelAllowlist() }) { Text("Retry") }
+        TextButton(onClick = { modelManagerViewModel.loadModelAllowlist() }) { Text("Yeniden dene") }
       },
       dismissButton = {
         TextButton(onClick = { modelManagerViewModel.clearLoadModelAllowlistError() }) {
-          Text("Cancel")
+          Text("İptal")
         }
       },
     )
@@ -926,7 +926,7 @@ private fun TaskCard(
     derivedStateOf {
       when (modelCount) {
         1 -> "1 Model"
-        else -> "%d Models".format(modelCount)
+        else -> "%d Model".format(modelCount)
       }
     }
   }
@@ -1051,7 +1051,7 @@ private fun TaskCard(
               if (task.experimental) {
                 Icon(
                   painter = painterResource(R.drawable.ic_experiment),
-                  contentDescription = "Experimental",
+                  contentDescription = "Deneysel",
                   modifier = Modifier.size(20.dp).padding(start = 4.dp),
                   tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

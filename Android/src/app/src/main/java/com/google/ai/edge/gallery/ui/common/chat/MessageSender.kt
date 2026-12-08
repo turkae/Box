@@ -159,7 +159,7 @@ private fun getMessageLayoutConfig(
     is ChatMessageBenchmarkResult -> {
       horizontalArrangement = Arrangement.SpaceBetween
       modifier = modifier.fillMaxWidth()
-      userLabel = "Benchmark"
+      userLabel = "Kıyaslama"
       rightSideLabel =
         if (message.isWarmingUp()) {
           "${message.warmupCurrent}/${message.warmupTotal}"
@@ -171,9 +171,9 @@ private fun getMessageLayoutConfig(
     is ChatMessageBenchmarkLlmResult -> {
       horizontalArrangement = Arrangement.SpaceBetween
       modifier = modifier.fillMaxWidth()
-      userLabel = "Stats"
+      userLabel = "İstatistikler"
       if (message.accelerator.isNotEmpty()) {
-        userLabel = "${userLabel} on ${message.accelerator}"
+        userLabel = "${userLabel} (${message.accelerator})"
       }
     }
 

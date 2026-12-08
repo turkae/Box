@@ -95,12 +95,12 @@ fun ChatHistoryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Chat History") },
+                title = { Text("Sohbet Geçmişi") },
                 navigationIcon = {
                     IconButton(onClick = navigateUp) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "Geri"
                         )
                     }
                 },
@@ -111,16 +111,16 @@ fun ChatHistoryScreen(
                         }) {
                             Icon(
                                 if (searchQuery.isEmpty()) Icons.Rounded.Search else Icons.Rounded.Close,
-                                contentDescription = if (searchQuery.isEmpty()) "Search" else "Clear search"
+                                contentDescription = if (searchQuery.isEmpty()) "Ara" else "Aramayı temizle"
                             )
                         }
                         IconButton(onClick = { viewModel.exportAll(context) }) {
-                            Icon(Icons.Rounded.Download, contentDescription = "Export all chats")
+                            Icon(Icons.Rounded.Download, contentDescription = "Tüm sohbetleri dışa aktar")
                         }
                         IconButton(onClick = { showDeleteAllDialog = true }) {
                             Icon(
                                 Icons.Rounded.DeleteSweep,
-                                contentDescription = "Delete all conversations"
+                                contentDescription = "Tüm konuşmaları sil"
                             )
                         }
                     }
@@ -148,12 +148,12 @@ fun ChatHistoryScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        "No conversations yet",
+                        "Henüz konuşma yok",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        "Start chatting with a model to see history here",
+                        "Geçmişi burada görmek için bir modelle sohbet etmeye başlayın",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     )
@@ -173,12 +173,12 @@ fun ChatHistoryScreen(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
                             modifier = Modifier.fillMaxWidth(),
-                            placeholder = { Text("Search conversations…") },
+                            placeholder = { Text("Konuşmalarda ara…") },
                             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                             trailingIcon = {
                                 if (searchQuery.isNotEmpty()) {
                                     IconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Rounded.Close, contentDescription = "Clear")
+                                        Icon(Icons.Rounded.Close, contentDescription = "Temizle")
                                     }
                                 }
                             },
@@ -195,7 +195,7 @@ fun ChatHistoryScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                "No conversations match \"$searchQuery\"",
+                                "\"$searchQuery\" ile eşleşen konuşma yok",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -236,7 +236,7 @@ fun ChatHistoryScreen(
                                 contentAlignment = Alignment.CenterEnd,
                             ) {
                                 Text(
-                                    "Delete",
+                                    "Sil",
                                     color = MaterialTheme.colorScheme.onErrorContainer,
                                     style = MaterialTheme.typography.labelLarge,
                                 )
@@ -274,21 +274,21 @@ fun ChatHistoryScreen(
     if (showDeleteAllDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteAllDialog = false },
-            title = { Text("Delete all conversations?") },
+            title = { Text("Tüm konuşmalar silinsin mi?") },
             text = {
-                Text("This will permanently delete all saved chat history. This cannot be undone.")
+                Text("Bu işlem kayıtlı tüm sohbet geçmişini kalıcı olarak silecek. Bu işlem geri alınamaz.")
             },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.deleteAll()
                     showDeleteAllDialog = false
                 }) {
-                    Text("Delete All", color = MaterialTheme.colorScheme.error)
+                    Text("Tümünü Sil", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteAllDialog = false }) {
-                    Text("Cancel")
+                    Text("İptal")
                 }
             },
         )
@@ -299,7 +299,7 @@ fun ChatHistoryScreen(
         var renameText by remember(conv.id) { mutableStateOf(conv.title) }
         AlertDialog(
             onDismissRequest = { conversationToRename = null },
-            title = { Text("Rename conversation") },
+            title = { Text("Konuşmayı yeniden adlandır") },
             text = {
                 OutlinedTextField(
                     value = renameText,
@@ -313,11 +313,11 @@ fun ChatHistoryScreen(
                     viewModel.renameConversation(conv, renameText)
                     conversationToRename = null
                 }, enabled = renameText.isNotBlank()) {
-                    Text("Rename")
+                    Text("Yeniden adlandır")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { conversationToRename = null }) { Text("Cancel") }
+                TextButton(onClick = { conversationToRename = null }) { Text("İptal") }
             },
         )
     }
@@ -340,7 +340,7 @@ private fun ConversationCard(
     onRename: (Conversation) -> Unit,
     onContinueChat: (Conversation) -> Unit,
 ) {
-    val dateFormat = remember { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
+    val dateFormat = remember { SimpleDateFormat("d MMM, HH:mm", Locale.getDefault()) }
 
     Card(
         modifier = Modifier
@@ -388,7 +388,7 @@ private fun ConversationCard(
                     ) {
                         Icon(
                             Icons.Rounded.DriveFileRenameOutline,
-                            contentDescription = "Rename",
+                            contentDescription = "Yeniden adlandır",
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                         )
@@ -432,7 +432,7 @@ private fun ConversationCard(
                             contentColor = MaterialTheme.colorScheme.onPrimary
                         )
                     ) {
-                        Text("Continue Chat")
+                        Text("Sohbete Devam Et")
                     }
                 }
             }
@@ -476,11 +476,11 @@ private fun MessageViewerSheet(
                 }
                 if (messages.isNotEmpty()) {
                     IconButton(onClick = { onExport(conversation, messages) }) {
-                        Icon(Icons.Rounded.Download, contentDescription = "Export conversation")
+                        Icon(Icons.Rounded.Download, contentDescription = "Konuşmayı dışa aktar")
                     }
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Close")
+                    Icon(Icons.Rounded.Close, contentDescription = "Kapat")
                 }
             }
 
@@ -495,7 +495,7 @@ private fun MessageViewerSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        "Loading messages...",
+                        "Mesajlar yükleniyor...",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -525,7 +525,7 @@ private fun MessageBubble(message: Message) {
         horizontalAlignment = if (isUser) Alignment.End else Alignment.Start,
     ) {
         Text(
-            text = if (isUser) "You" else "Assistant",
+            text = if (isUser) "Siz" else "Asistan",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),

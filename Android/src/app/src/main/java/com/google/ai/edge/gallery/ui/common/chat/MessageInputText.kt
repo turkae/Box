@@ -502,7 +502,7 @@ fun MessageInputText(
                               horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                               Icon(Icons.Rounded.PhotoCamera, contentDescription = null)
-                              Text("Take a picture")
+                              Text("Fotoğraf çek")
                             }
                           },
                           enabled = enableAddImageMenuItems,
@@ -539,7 +539,7 @@ fun MessageInputText(
                               horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                               Icon(Icons.Rounded.Photo, contentDescription = null)
-                              Text("Pick from album")
+                              Text("Albümden seç")
                             }
                           },
                           enabled = enableAddImageMenuItems,
@@ -571,7 +571,7 @@ fun MessageInputText(
                               horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                               Icon(Icons.Rounded.Mic, contentDescription = null)
-                              Text("Record audio clip")
+                              Text("Ses klibi kaydet")
                             }
                           },
                           enabled = enableRecordAudioClipMenuItems,
@@ -603,7 +603,7 @@ fun MessageInputText(
                               horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                               Icon(Icons.Rounded.AudioFile, contentDescription = null)
-                              Text("Pick wav file")
+                              Text("Wav dosyası seç")
                             }
                           },
                           enabled = enableRecordAudioClipMenuItems,
@@ -639,7 +639,7 @@ fun MessageInputText(
                               horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                               Icon(Icons.Rounded.AttachFile, contentDescription = null)
-                              Text("Attach document")
+                              Text("Belge ekle")
                             }
                           },
                           onClick = {
@@ -678,7 +678,7 @@ fun MessageInputText(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                           ) {
                             Icon(Icons.Rounded.History, contentDescription = null)
-                            Text("Input history")
+                            Text("Giriş geçmişi")
                           }
                         },
                         onClick = {
@@ -730,7 +730,7 @@ fun MessageInputText(
                       val doc = pendingDocument
                       val fullText = if (doc != null) {
                         val docBlock =
-                          "\n\n---\n📄 **Attached Document: ${doc.first}**\n```\n${doc.second}\n```\n---\n"
+                          "\n\n---\n📄 **Ekli Belge: ${doc.first}**\n```\n${doc.second}\n```\n---\n"
                         if (baseMessage.isEmpty()) docBlock.trimStart('\n') else baseMessage + docBlock
                       } else {
                         baseMessage
@@ -1157,7 +1157,7 @@ private fun readDocumentContent(context: Context, uri: Uri): Pair<String, String
   val filename = resolveDocumentFilename(context, uri)
   val content = context.contentResolver.openInputStream(uri)?.use { stream ->
     val text = stream.bufferedReader(Charsets.UTF_8).readText()
-    if (text.length > 50_000) text.take(50_000) + "\n\n[Content truncated due to length]" else text
+    if (text.length > 50_000) text.take(50_000) + "\n\n[İçerik uzunluğu nedeniyle kısaltıldı]" else text
   } ?: return null
   return Pair(filename, content)
 }

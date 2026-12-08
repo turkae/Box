@@ -402,22 +402,22 @@ fun BenchmarkResultsViewer(
                             ) {
                               StatRow(label = "Model", value = llmResult.baiscInfo.modelName)
                               StatRow(
-                                label = "Accelerator",
+                                label = "Hızlandırıcı",
                                 value = llmResult.baiscInfo.accelerator,
                               )
                               StatRow(
-                                label = "Prefill tokens",
+                                label = "Ön doldurma tokenları",
                                 value = "${llmResult.baiscInfo.prefillTokens}",
                               )
                               StatRow(
-                                label = "Decode tokens",
+                                label = "Kod çözme tokenları",
                                 value = "${llmResult.baiscInfo.decodeTokens}",
                               )
                               StatRow(
-                                label = "Number of runs",
+                                label = "Çalıştırma sayısı",
                                 value = "${llmResult.baiscInfo.numberOfRuns}",
                               )
-                              StatRow(label = "App version", value = llmResult.baiscInfo.appVersion)
+                              StatRow(label = "Uygulama sürümü", value = llmResult.baiscInfo.appVersion)
                             }
                           }
 
@@ -499,7 +499,7 @@ fun BenchmarkResultsViewer(
                               val baselineStats =
                                 uiState.baselineResult?.benchmarkResult?.llmResult?.stats
                               ValueSeriesRow(
-                                label = "Prefill speed",
+                                label = "Ön doldurma hızı",
                                 valueSeries = llmResult.stats.prefillSpeed,
                                 aggregation = result.aggregation,
                                 unit = "tokens/sec",
@@ -517,7 +517,7 @@ fun BenchmarkResultsViewer(
                                   },
                               )
                               ValueSeriesRow(
-                                label = "Decode speed",
+                                label = "Kod çözme hızı",
                                 valueSeries = llmResult.stats.decodeSpeed,
                                 aggregation = result.aggregation,
                                 unit = "tokens/sec",
@@ -535,7 +535,7 @@ fun BenchmarkResultsViewer(
                                   },
                               )
                               ValueSeriesRow(
-                                label = "Time to first token",
+                                label = "İlk tokena kadar geçen süre",
                                 valueSeries = llmResult.stats.timeToFirstToken,
                                 aggregation = result.aggregation,
                                 unit = "sec",
@@ -554,7 +554,7 @@ fun BenchmarkResultsViewer(
                                 lessIsBetter = true,
                               )
                               StatRow(
-                                label = "First init time",
+                                label = "İlk başlatma süresi",
                                 value =
                                   String.format(
                                     Locale.getDefault(),
@@ -572,7 +572,7 @@ fun BenchmarkResultsViewer(
                               )
                               if (llmResult.stats.nonFirstInitTimeMs.valueCount > 1) {
                                 ValueSeriesRow(
-                                  label = "Steady init time",
+                                  label = "Kararlı başlatma süresi",
                                   valueSeries = llmResult.stats.nonFirstInitTimeMs,
                                   aggregation = result.aggregation,
                                   unit = "ms",

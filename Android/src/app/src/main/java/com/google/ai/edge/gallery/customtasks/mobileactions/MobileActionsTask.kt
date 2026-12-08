@@ -49,9 +49,9 @@ class MobileActionsTask @Inject constructor() : CustomTask {
   override val task =
     Task(
       id = BuiltInTaskId.LLM_MOBILE_ACTIONS,
-      label = "Mobile Actions",
-      description = "Perform various device actions through Function Gemma",
-      shortDescription = "Leverage device mobile actions",
+      label = "Mobil Eylemler",
+      description = "Function Gemma ile çeşitli cihaz eylemlerini gerçekleştirin",
+      shortDescription = "Cihazın mobil eylemlerinden yararlanın",
       docUrl = "https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md",
       sourceCodeUrl =
         "https://github.com/google-ai-edge/gallery/blob/main/Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/mobileactions",

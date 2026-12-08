@@ -251,14 +251,14 @@ fun ModelList(
                 if (task.docUrl.isNotEmpty()) {
                   ClickableLink(
                     url = task.docUrl,
-                    linkText = "API Documentation",
+                    linkText = "API Belgeleri",
                     icon = Icons.Outlined.Description,
                   )
                 }
                 if (task.sourceCodeUrl.isNotEmpty()) {
                   ClickableLink(
                     url = task.sourceCodeUrl,
-                    linkText = "Example code",
+                    linkText = "Örnek kod",
                     icon = Icons.Outlined.Code,
                   )
                 }

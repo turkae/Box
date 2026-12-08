@@ -84,7 +84,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) :
             // Make it silent.
             NotificationManager.IMPORTANCE_LOW,
           )
-          .apply { description = "Notifications for model downloading" }
+          .apply { description = "Model indirme bildirimleri" }
       notificationManager.createNotificationChannel(channel)
       channelCreated = true
     }
@@ -343,11 +343,11 @@ class DownloadWorker(context: Context, params: WorkerParameters) :
    */
   private fun createForegroundInfo(progress: Int, modelName: String? = null): ForegroundInfo {
     // Create a notification for the foreground service
-    var title = "Downloading model"
+    var title = "Model indiriliyor"
     if (modelName != null) {
-      title = "Downloading \"$modelName\""
+      title = "\"$modelName\" indiriliyor"
     }
-    val content = "Downloading in progress: $progress%"
+    val content = "İndirme sürüyor: %$progress"
 
     val intent =
       Intent(applicationContext, Class.forName("com.box.gallery.MainActivity")).apply {

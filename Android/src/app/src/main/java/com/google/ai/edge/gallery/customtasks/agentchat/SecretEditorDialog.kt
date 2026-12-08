@@ -64,7 +64,7 @@ fun SecretEditorDialog(
           leadingIcon = {
             val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
             // TODO: Replace with string resources.
-            val description = if (passwordVisible) "Hide password" else "Show password"
+            val description = if (passwordVisible) "Parolayı gizle" else "Parolayı göster"
             IconButton(onClick = { passwordVisible = !passwordVisible }) {
               Icon(imageVector = image, contentDescription = description)
             }

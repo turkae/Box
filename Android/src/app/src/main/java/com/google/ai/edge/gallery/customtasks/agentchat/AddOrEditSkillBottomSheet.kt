@@ -89,7 +89,7 @@ import kotlinx.coroutines.launch
 
 private const val TAG = "AGAddOrEditSkill"
 private const val DEFAULT_SCRIPT_NAME = "index.html"
-private val TABS = listOf("Info", "Scripts")
+private val TABS = listOf("Bilgi", "Betikler")
 
 private val CALL_JS_INSTRUCTIONS_TEMPLATE =
   """
@@ -173,11 +173,11 @@ fun AddOrEditSkillBottomSheet(
         Text(
           // Viewing mode.
           if (viewingMode) {
-            "View skill: ${curSkill?.name ?: ""}"
+            "Beceriyi görüntüle: ${curSkill?.name ?: ""}"
           }
           // Editing existing skill.
           else if (skillIndex <= uiState.skills.size - 1) {
-            "Edit skill: ${curSkill?.name ?: ""}"
+            "Beceriyi düzenle: ${curSkill?.name ?: ""}"
           }
           // Creating new skill.
           else {
@@ -679,7 +679,7 @@ private fun ScriptsTabContent(
     AlertDialog(
       onDismissRequest = { showDeleteConfirmation = false },
       title = { Text(stringResource(R.string.delete_script_dialog_title)) },
-      text = { Text("Are you sure you want to delete '$selectedScript'?") },
+      text = { Text("'$selectedScript' betiğini silmek istediğinizden emin misiniz?") },
       confirmButton = {
         Button(
           onClick = {

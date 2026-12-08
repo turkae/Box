@@ -102,7 +102,7 @@ fun MessageBodyConfigUpdate(message: ChatMessageConfigValuesChange) {
       Column(modifier = Modifier.padding(8.dp)) {
         // Title.
         Text(
-          "Configs updated",
+          "Ayarlar güncellendi",
           color = MaterialTheme.colorScheme.onTertiaryContainer,
           style = titleSmaller,
         )

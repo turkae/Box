@@ -28,20 +28,20 @@ enum class PromptTemplateInputEditorType {
 }
 
 enum class RewriteToneType(val label: String) {
-  FORMAL(label = "Formal"),
-  CASUAL(label = "Casual"),
-  FRIENDLY(label = "Friendly"),
-  POLITE(label = "Polite"),
-  ENTHUSIASTIC(label = "Enthusiastic"),
-  CONCISE(label = "Concise"),
+  FORMAL(label = "Resmi"),
+  CASUAL(label = "Gündelik"),
+  FRIENDLY(label = "Samimi"),
+  POLITE(label = "Kibar"),
+  ENTHUSIASTIC(label = "Coşkulu"),
+  CONCISE(label = "Öz"),
 }
 
 enum class SummarizationType(val label: String) {
-  KEY_BULLET_POINT(label = "Key bullet points (3-5)"),
-  SHORT_PARAGRAPH(label = "Short paragraph (1-2 sentences)"),
-  CONCISE_SUMMARY(label = "Concise summary (~50 words)"),
-  HEADLINE_TITLE(label = "Headline / title"),
-  ONE_SENTENCE_SUMMARY(label = "One-sentence summary"),
+  KEY_BULLET_POINT(label = "Ana maddeler (3-5)"),
+  SHORT_PARAGRAPH(label = "Kısa paragraf (1-2 cümle)"),
+  CONCISE_SUMMARY(label = "Kısa özet (~50 kelime)"),
+  HEADLINE_TITLE(label = "Manşet / başlık"),
+  ONE_SENTENCE_SUMMARY(label = "Tek cümlelik özet"),
 }
 
 enum class LanguageType(val label: String) {
@@ -55,9 +55,9 @@ enum class LanguageType(val label: String) {
 }
 
 enum class InputEditorLabel(val label: String) {
-  TONE(label = "Tone"),
-  STYLE(label = "Style"),
-  LANGUAGE(label = "Language"),
+  TONE(label = "Ton"),
+  STYLE(label = "Stil"),
+  LANGUAGE(label = "Dil"),
 }
 
 open class PromptTemplateInputEditor(
@@ -96,23 +96,23 @@ enum class PromptTemplateType(
   val examplePrompts: List<String> = listOf(),
 ) {
   FREE_FORM(
-    label = "Free form",
+    label = "Serbest biçim",
     config = PromptTemplateConfig(),
     genFullPrompt = { userInput, _ -> AnnotatedString(userInput) },
     examplePrompts =
       listOf(
-        "Suggest 3 topics for a podcast about \"Friendships in your 20s\".",
-        "Outline the key sections needed in a basic logo design brief.",
-        "List 3 pros and 3 cons to consider before buying a smart watch.",
-        "Write a short, optimistic quote about the future of technology.",
-        "Generate 3 potential names for a mobile app that helps users identify plants.",
-        "Explain the difference between AI and machine learning in 2 sentences.",
-        "Create a simple haiku about a cat sleeping in the sun.",
-        "List 3 ways to make instant noodles taste better using common kitchen ingredients.",
+        "20'li yaşlarda arkadaşlık hakkında bir podcast için 3 konu öner.",
+        "Temel bir logo tasarım özetinde bulunması gereken ana bölümleri sırala.",
+        "Akıllı saat almadan önce göz önünde bulundurulması gereken 3 artı ve 3 eksiyi listele.",
+        "Teknolojinin geleceği hakkında kısa ve iyimser bir söz yaz.",
+        "Kullanıcıların bitkileri tanımasına yardımcı olan bir mobil uygulama için 3 olası isim üret.",
+        "Yapay zeka ile makine öğrenmesi arasındaki farkı 2 cümleyle açıkla.",
+        "Güneşte uyuyan bir kedi hakkında basit bir haiku yaz.",
+        "Sık kullanılan mutfak malzemeleriyle hazır eriştenin lezzetini artırmanın 3 yolunu listele.",
       ),
   ),
   REWRITE_TONE(
-    label = "Rewrite tone",
+    label = "Tonu yeniden yaz",
     config =
       PromptTemplateConfig(
         inputEditors =
@@ -128,22 +128,22 @@ enum class PromptTemplateType(
       val tone = inputEditorValues[InputEditorLabel.TONE.label] as String
       buildAnnotatedString {
         withStyle(GEMINI_GRADIENT_STYLE) {
-          append("Rewrite the following text using a ${tone.lowercase()} tone: ")
+          append("Aşağıdaki metni ${tone.lowercase()} bir tonla yeniden yaz: ")
         }
         append(userInput)
       }
     },
     examplePrompts =
       listOf(
-        "Hey team, just wanted to remind everyone about the meeting tomorrow @ 10. Be there!",
-        "Our new software update includes several bug fixes and performance improvements.",
-        "Due to the fact that the weather was bad, we decided to postpone the event.",
-        "Please find attached the requested documentation for your perusal.",
-        "Welcome to the team. Review the onboarding materials.",
+        "Selam ekip, herkese yarın saat 10'daki toplantıyı hatırlatmak istedim. Orada olun!",
+        "Yeni yazılım güncellememiz birçok hata düzeltmesi ve performans iyileştirmesi içeriyor.",
+        "Hava kötü olduğu için etkinliği ertelemeye karar verdik.",
+        "İncelemeniz için talep edilen belgeler ekte sunulmuştur.",
+        "Ekibe hoş geldin. Uyum materyallerini incele.",
       ),
   ),
   SUMMARIZE_TEXT(
-    label = "Summarize text",
+    label = "Metni özetle",
     config =
       PromptTemplateConfig(
         inputEditors =
@@ -159,19 +159,19 @@ enum class PromptTemplateType(
       val style = inputEditorValues[InputEditorLabel.STYLE.label] as String
       buildAnnotatedString {
         withStyle(GEMINI_GRADIENT_STYLE) {
-          append("Please summarize the following in ${style.lowercase()}: ")
+          append("Lütfen aşağıdakini şu biçimde özetle: ${style.lowercase()}: ")
         }
         append(userInput)
       }
     },
     examplePrompts =
       listOf(
-        "The new Pixel phone features an advanced camera system with improved low-light performance and AI-powered editing tools. The display is brighter and more energy-efficient. It runs on the latest Tensor chip, offering faster processing and enhanced security features. Battery life has also been extended, providing all-day power for most users.",
-        "Beginning this Friday, January 24, giant pandas Bao Li and Qing Bao are officially on view to the public at the Smithsonian’s National Zoo and Conservation Biology Institute (NZCBI). The 3-year-old bears arrived in Washington this past October, undergoing a quarantine period before making their debut. Under NZCBI’s new agreement with the CWCA, Qing Bao and Bao Li will remain in the United States for ten years, until April 2034, in exchange for an annual fee of \$1 million. The pair are still too young to breed, as pandas only reach sexual maturity between ages 4 and 7. “Kind of picture them as like awkward teenagers right now,” Lally told WUSA9. “We still have about two years before we would probably even see signs that they’re ready to start mating.”",
+        "Yeni Pixel telefon, düşük ışıkta geliştirilmiş performansa ve yapay zeka destekli düzenleme araçlarına sahip gelişmiş bir kamera sistemi sunuyor. Ekran daha parlak ve daha enerji verimli. En yeni Tensor yongasıyla çalışıyor; daha hızlı işlem gücü ve gelişmiş güvenlik özellikleri sağlıyor. Pil ömrü de uzatıldı ve çoğu kullanıcı için gün boyu yetecek güç sunuyor.",
+        "Bu Cuma, 24 Ocak'tan itibaren dev pandalar Bao Li ve Qing Bao, Smithsonian Ulusal Hayvanat Bahçesi ve Koruma Biyolojisi Enstitüsü'nde (NZCBI) resmen halkın ziyaretine açılıyor. 3 yaşındaki ayılar geçen Ekim ayında Washington'a geldi ve ilk çıkışlarını yapmadan önce karantina sürecinden geçti. NZCBI'nin CWCA ile yaptığı yeni anlaşma uyarınca Qing Bao ve Bao Li, yıllık 1 milyon dolar karşılığında on yıl boyunca, Nisan 2034'e kadar Amerika Birleşik Devletleri'nde kalacak. Pandalar ancak 4 ile 7 yaş arasında cinsel olgunluğa eriştiği için çift henüz üremek için çok genç.",
       ),
   ),
   CODE_SNIPPET(
-    label = "Code snippet",
+    label = "Kod parçacığı",
     config =
       PromptTemplateConfig(
         inputEditors =
@@ -186,16 +186,16 @@ enum class PromptTemplateType(
     genFullPrompt = { userInput, inputEditorValues ->
       val language = inputEditorValues[InputEditorLabel.LANGUAGE.label] as String
       buildAnnotatedString {
-        withStyle(GEMINI_GRADIENT_STYLE) { append("Write a $language code snippet to ") }
+        withStyle(GEMINI_GRADIENT_STYLE) { append("Şunu yapan bir $language kod parçacığı yaz: ") }
         append(userInput)
       }
     },
     examplePrompts =
       listOf(
-        "Create an alert box that says \"Hello, World!\"",
-        "Declare an immutable variable named 'appName' with the value \"AI Gallery\"",
-        "Print the numbers from 1 to 5 using a for loop.",
-        "Write a function that returns the square of an integer input.",
+        "\"Merhaba, Dünya!\" yazan bir uyarı kutusu oluştur",
+        "Değeri \"AI Gallery\" olan 'appName' adında değiştirilemez bir değişken tanımla",
+        "Bir for döngüsü kullanarak 1'den 5'e kadar olan sayıları yazdır.",
+        "Girdi olarak verilen bir tam sayının karesini döndüren bir fonksiyon yaz.",
       ),
   ),
 }

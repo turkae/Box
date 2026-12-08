@@ -39,7 +39,7 @@ object OfflineMode {
      */
     fun assertOnlineOrThrow() {
         if (_isEnabled.value) {
-            throw OfflineModeException("Network request blocked: Box is in offline-only mode")
+            throw OfflineModeException("Ağ isteği engellendi: Box yalnızca çevrimdışı modda")
         }
     }
 

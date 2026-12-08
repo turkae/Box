@@ -61,14 +61,14 @@ class ExampleCustomTask @Inject constructor() : CustomTask {
   override val task: Task =
     Task(
       id = "example_custom_task",
-      label = "Model Viewer",
-      category = CategoryInfo(id = "example", label = "Example"),
+      label = "Model Görüntüleyici",
+      category = CategoryInfo(id = "example", label = "Örnek"),
       icon = Icons.Outlined.TextFields,
       description =
-        "This example task demonstrates a custom task that reads and displays the content of a " +
-          "model file (with text content for demonstration purpose). The \"models\" listed " +
-          "below are configured in different ways in terms of how the model file is provided " +
-          "(pushed to device manually, vs downloaded from internet).",
+        "Bu örnek görev, bir model dosyasının içeriğini okuyup görüntüleyen özel bir görevi gösterir " +
+          "(gösterim amacıyla metin içerikli). Aşağıda listelenen \"modeller\", " +
+          "model dosyasının sağlanma biçimi bakımından farklı şekillerde yapılandırılmıştır " +
+          "(cihaza elle gönderilmiş veya internetten indirilmiş).",
       docUrl =
         "https://github.com/google-ai-edge/gallery/Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/common/CustomTask.kt",
       sourceCodeUrl =
@@ -76,17 +76,17 @@ class ExampleCustomTask @Inject constructor() : CustomTask {
       models =
         mutableListOf(
           Model(
-            name = "Local model",
+            name = "Yerel model",
             info =
-              "Expects to read the model file `model.txt` manually pushed to `{ext_files_dir}/example_task/`.",
+              "`{ext_files_dir}/example_task/` konumuna elle gönderilmiş `model.txt` model dosyasını okumayı bekler.",
             localFileRelativeDirPathOverride = "example_task/",
             bestForTaskIds = listOf("example_custom_task"),
             configs = EXAMPLE_CUSTOM_TASK_CONFIGS,
           ),
           Model(
-            name = "Remote model",
+            name = "Uzak model",
             info =
-              "Downloads the model file (a README.md file for demonstration purpose) from internet.",
+              "Model dosyasını (gösterim amacıyla bir README.md dosyası) internetten indirir.",
             url =
               "https://raw.githubusercontent.com/google-ai-edge/gallery/refs/heads/main/README.md",
             sizeInBytes = 3798L,
@@ -135,7 +135,7 @@ class ExampleCustomTask @Inject constructor() : CustomTask {
         onDone("")
       } catch (e: Exception) {
         // Handle errors.
-        onDone(e.message ?: "Failed to read model file")
+        onDone(e.message ?: "Model dosyası okunamadı")
       }
     }
   }

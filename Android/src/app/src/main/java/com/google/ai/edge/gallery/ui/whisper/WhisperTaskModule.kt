@@ -41,40 +41,40 @@ private fun whisperModel(
 class WhisperTask @Inject constructor() : CustomTask {
     override val task: Task = Task(
         id = BuiltInTaskId.WHISPER,
-        label = "Voice Input",
+        label = "Sesli Giriş",
         category = Category.VOICE,
         icon = Icons.Outlined.Mic,
-        description = "On-device speech-to-text using Whisper. Fully offline — audio never leaves your device.",
+        description = "Whisper ile cihaz üzerinde konuşmayı yazıya çevirme. Tamamen çevrimdışı — ses cihazınızdan asla çıkmaz.",
         shortDescription = "On-device speech transcription",
         models = mutableListOf(
             whisperModel(
                 name = "Whisper Tiny (English)",
                 modelFile = "ggml-tiny.en.bin",
-                description = "Fastest, English only (~75 MB). Best for quick transcription.",
+                description = "En hızlısı, yalnızca İngilizce (~75 MB). Hızlı yazıya dökme için en iyisi.",
                 sizeInBytes = 75_000_000L,
             ),
             whisperModel(
                 name = "Whisper Tiny",
                 modelFile = "ggml-tiny.bin",
-                description = "Fast, multilingual (~75 MB).",
+                description = "Hızlı, çok dilli (~75 MB).",
                 sizeInBytes = 75_000_000L,
             ),
             whisperModel(
                 name = "Whisper Base (English)",
                 modelFile = "ggml-base.en.bin",
-                description = "Better accuracy, English only (~142 MB).",
+                description = "Daha iyi doğruluk, yalnızca İngilizce (~142 MB).",
                 sizeInBytes = 142_000_000L,
             ),
             whisperModel(
                 name = "Whisper Base",
                 modelFile = "ggml-base.bin",
-                description = "Better accuracy, multilingual (~142 MB).",
+                description = "Daha iyi doğruluk, çok dilli (~142 MB).",
                 sizeInBytes = 142_000_000L,
             ),
             whisperModel(
                 name = "Whisper Small (English)",
                 modelFile = "ggml-small.en.bin",
-                description = "High accuracy, English only (~466 MB).",
+                description = "Yüksek doğruluk, yalnızca İngilizce (~466 MB).",
                 sizeInBytes = 466_000_000L,
             ),
         ),
@@ -94,7 +94,7 @@ class WhisperTask @Inject constructor() : CustomTask {
                 model.instance = engine
                 onDone("")
             } else {
-                onDone("Failed to load Whisper model from $modelPath")
+                onDone("Whisper modeli şuradan yüklenemedi: $modelPath")
             }
         }
     }

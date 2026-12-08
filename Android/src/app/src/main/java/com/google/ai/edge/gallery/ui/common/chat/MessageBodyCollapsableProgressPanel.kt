@@ -121,7 +121,7 @@ fun MessageBodyCollapsableProgressPanel(message: ChatMessageCollapsableProgressP
       Icon(
         imageVector =
           if (isExpanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-        contentDescription = if (isExpanded) "Collapse panel" else "Expand panel",
+        contentDescription = if (isExpanded) "Paneli daralt" else "Paneli genişlet",
       )
     }
 

@@ -140,7 +140,7 @@ fun ResponsePanel(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           Text(
-            "Response will appear here",
+            "Yanıt burada görünecek",
             modifier = Modifier.alpha(0.5f),
             style = MaterialTheme.typography.labelMedium,
           )

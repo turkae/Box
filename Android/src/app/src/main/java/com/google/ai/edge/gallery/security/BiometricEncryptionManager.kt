@@ -91,10 +91,10 @@ object BiometricEncryptionManager {
             when (keyInfo.securityLevel) {
                 KeyProperties.SECURITY_LEVEL_STRONGBOX -> "StrongBox"
                 KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT -> "TEE"
-                else -> "Software"
+                else -> "Yazılım"
             }
         } catch (_: Exception) {
-            "Unknown"
+            "Bilinmiyor"
         }
     }
 
@@ -107,12 +107,12 @@ object BiometricEncryptionManager {
         val cipher = try {
             getEncryptCipher()
         } catch (e: Exception) {
-            onError(-1, "Failed to prepare encryption: ${e.message}")
+            onError(-1, "Şifreleme hazırlanamadı: ${e.message}")
             return
         }
         showPrompt(
             activity = activity,
-            subtitle = "Authenticate to enable database encryption",
+            subtitle = "Veritabanı şifrelemesini etkinleştirmek için kimliğinizi doğrulayın",
             cryptoObject = BiometricPrompt.CryptoObject(cipher),
             onSuccess = { result -> result.cryptoObject?.cipher?.let(onSuccess) },
             onFailure = onFailure,
@@ -130,12 +130,12 @@ object BiometricEncryptionManager {
         val cipher = try {
             getDecryptCipher(context)
         } catch (e: Exception) {
-            onError(-1, "Failed to prepare decryption: ${e.message}")
+            onError(-1, "Şifre çözme hazırlanamadı: ${e.message}")
             return
         }
         showPrompt(
             activity = activity,
-            subtitle = "Authenticate to decrypt your chats",
+            subtitle = "Sohbetlerinizin şifresini çözmek için kimliğinizi doğrulayın",
             cryptoObject = BiometricPrompt.CryptoObject(cipher),
             onSuccess = { result -> result.cryptoObject?.cipher?.let(onSuccess) },
             onFailure = onFailure,
@@ -157,7 +157,7 @@ object BiometricEncryptionManager {
                 onSuccess(result)
             }
             override fun onAuthenticationFailed() {
-                onFailure(-1, "Authentication failed")
+                onFailure(-1, "Kimlik doğrulama başarısız")
             }
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
                 onError(errorCode, errString)
@@ -166,7 +166,7 @@ object BiometricEncryptionManager {
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
             .setTitle("Box")
             .setSubtitle(subtitle)
-            .setNegativeButtonText("Cancel")
+            .setNegativeButtonText("İptal")
             .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
             .build()
         BiometricPrompt(activity, executor, callback).authenticate(promptInfo, cryptoObject)

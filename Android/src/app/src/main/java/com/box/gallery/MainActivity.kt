@@ -63,7 +63,6 @@ import androidx.core.animation.doOnEnd
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
-import androidx.lifecycle.lifecycleScope
 import com.google.ai.edge.gallery.security.AppLockManager
 import com.google.ai.edge.gallery.security.BiometricEncryptionManager
 import com.google.ai.edge.gallery.security.BiometricHelper
@@ -76,7 +75,6 @@ import com.google.ai.edge.litertlm.ExperimentalApi
 import com.google.ai.edge.litertlm.ExperimentalFlags
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
@@ -93,20 +91,6 @@ class MainActivity : FragmentActivity() {
     biometricHelper = BiometricHelper(this)
     AppLockManager.init(this)
     BiometricEncryptionManager.init(this)
-
-    // Box: Apply FLAG_SECURE based on user preference; observe for runtime changes.No new features.
-    lifecycleScope.launch {
-      AppLockManager.screenshotsEnabled.collect { enabled ->
-        if (enabled) {
-          window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        } else {
-          window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE,
-          )
-        }
-      }
-    }
 
     SecurityAuditLog.log(this, "APP_LAUNCHED")
 
@@ -239,12 +223,12 @@ private fun DbLockedScreen(activity: FragmentActivity) {
           val passphrase = BiometricEncryptionManager.decryptPassphrase(activity, cipher)
           PassphraseHolder.set(passphrase)
         } catch (e: Exception) {
-          error = "Decryption failed: ${e.message}"
+          error = "Şifre çözme başarısız: ${e.message}"
         }
         isPrompting = false
       },
       onFailure = { _, msg ->
-        error = msg?.toString() ?: "Authentication failed"
+        error = msg?.toString() ?: "Kimlik doğrulama başarısız"
         isPrompting = false
       },
       onError = { code, msg ->
@@ -274,7 +258,7 @@ private fun DbLockedScreen(activity: FragmentActivity) {
       Spacer(modifier = Modifier.height(4.dp))
       Text("Box", style = MaterialTheme.typography.headlineMedium)
       Text(
-        "Authenticate to decrypt your chats",
+        "Sohbetlerinizin şifresini çözmek için kimliğinizi doğrulayın",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
@@ -284,7 +268,7 @@ private fun DbLockedScreen(activity: FragmentActivity) {
       }
       Spacer(modifier = Modifier.height(8.dp))
       Button(onClick = ::prompt, enabled = !isPrompting) {
-        Text(if (isPrompting) "Authenticating…" else "Authenticate")
+        Text(if (isPrompting) "Kimlik doğrulanıyor…" else "Kimliği doğrula")
       }
     }
   }

@@ -90,12 +90,12 @@ class WhisperViewModel @Inject constructor() : ViewModel() {
             }
 
             if (samples.isEmpty()) {
-                _uiState.value = _uiState.value.copy(isTranscribing = false, errorMessage = "No audio recorded")
+                _uiState.value = _uiState.value.copy(isTranscribing = false, errorMessage = "Ses kaydedilmedi")
                 return@launch
             }
 
             val engine = model.instance as? WhisperEngine ?: run {
-                _uiState.value = _uiState.value.copy(isTranscribing = false, errorMessage = "Model not loaded")
+                _uiState.value = _uiState.value.copy(isTranscribing = false, errorMessage = "Model yüklenmedi")
                 return@launch
             }
 
@@ -103,7 +103,7 @@ class WhisperViewModel @Inject constructor() : ViewModel() {
             _uiState.value = _uiState.value.copy(
                 isTranscribing = false,
                 transcript = result.ifEmpty { _uiState.value.transcript },
-                errorMessage = if (result.isEmpty()) "Could not transcribe audio" else null,
+                errorMessage = if (result.isEmpty()) "Ses yazıya dökülemedi" else null,
             )
         }
     }

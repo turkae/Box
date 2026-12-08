@@ -67,7 +67,7 @@ fun MessageBodyPromptTemplates(
     verticalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     Text(
-      "Try an example prompt",
+      "Örnek bir istem deneyin",
       style =
         MaterialTheme.typography.titleLarge.copy(
           fontWeight = FontWeight.Bold,
@@ -78,7 +78,7 @@ fun MessageBodyPromptTemplates(
     )
     if (message.showMakeYourOwn) {
       Text(
-        "Or make your own",
+        "Ya da kendi isteminizi yazın",
         style = MaterialTheme.typography.titleSmall,
         modifier = Modifier.fillMaxWidth().offset(y = (-4).dp),
         textAlign = TextAlign.Center,

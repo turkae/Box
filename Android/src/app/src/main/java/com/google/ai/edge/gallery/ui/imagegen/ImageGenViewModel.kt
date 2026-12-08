@@ -110,7 +110,7 @@ class ImageGenViewModel @Inject constructor() : ViewModel() {
 
             val (fileSize, fileName) = getFileInfo(context, uri)
             if (fileName.isEmpty()) {
-                _uiState.value = _uiState.value.copy(isImporting = false, errorMessage = "Could not read file info")
+                _uiState.value = _uiState.value.copy(isImporting = false, errorMessage = "Dosya bilgisi okunamadı")
                 return@launch
             }
 
@@ -140,7 +140,7 @@ class ImageGenViewModel @Inject constructor() : ViewModel() {
                 withContext(Dispatchers.Main) { onDone(fileName, outFile.length()) }
             } catch (e: Exception) {
                 outFile.delete()
-                _uiState.value = _uiState.value.copy(isImporting = false, errorMessage = "Import failed: ${e.message}")
+                _uiState.value = _uiState.value.copy(isImporting = false, errorMessage = "İçe aktarma başarısız: ${e.message}")
             }
         }
     }
@@ -160,13 +160,13 @@ class ImageGenViewModel @Inject constructor() : ViewModel() {
 
     fun generateImage(model: Model) {
         val sd = model.instance as? StableDiffusion ?: run {
-            _uiState.value = _uiState.value.copy(errorMessage = "Model not loaded")
+            _uiState.value = _uiState.value.copy(errorMessage = "Model yüklenmedi")
             return
         }
 
         val state = _uiState.value
         if (state.prompt.isBlank()) {
-            _uiState.value = state.copy(errorMessage = "Enter a prompt first")
+            _uiState.value = state.copy(errorMessage = "Önce bir istem girin")
             return
         }
 
@@ -192,7 +192,7 @@ class ImageGenViewModel @Inject constructor() : ViewModel() {
                 .catch { e ->
                     _uiState.value = _uiState.value.copy(
                         isGenerating = false,
-                        errorMessage = e.message ?: "Generation failed",
+                        errorMessage = e.message ?: "Oluşturma başarısız",
                     )
                 }
                 .collect { progress ->

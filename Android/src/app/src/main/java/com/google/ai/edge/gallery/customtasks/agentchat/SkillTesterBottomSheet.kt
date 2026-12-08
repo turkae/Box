@@ -90,7 +90,7 @@ fun SkillTesterBottomSheet(agentTools: AgentTools, skill: Skill, onDismiss: () -
       OutlinedTextField(
         value = inputData,
         onValueChange = { inputData = it },
-        label = { Text("Input Data") },
+        label = { Text("Giriş Verisi") },
         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
       )
 
@@ -98,7 +98,7 @@ fun SkillTesterBottomSheet(agentTools: AgentTools, skill: Skill, onDismiss: () -
       OutlinedTextField(
         value = customData,
         onValueChange = { customData = it },
-        label = { Text("Custom Data") },
+        label = { Text("Özel Veri") },
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
       )
 
@@ -193,7 +193,7 @@ fun SkillTesterBottomSheet(agentTools: AgentTools, skill: Skill, onDismiss: () -
                   scriptName = "",
                 )
               if (url == null) {
-                error = "JS skill url not specified"
+                error = "JS beceri URL'si belirtilmedi"
               } else {
                 val action = CallJsAgentAction(url = url, data = inputData)
                 agentTools.sendAgentAction(action)
@@ -222,7 +222,7 @@ fun SkillTesterBottomSheet(agentTools: AgentTools, skill: Skill, onDismiss: () -
                 }
               }
             } catch (e: Exception) {
-              error = e.message ?: "Unknown error"
+              error = e.message ?: "Bilinmeyen hata"
             } finally {
               running = false
             }

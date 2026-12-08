@@ -30,7 +30,7 @@ class ChatRepository @Inject constructor(
         conversationDao.getConversationById(id)
 
     suspend fun createConversation(
-        title: String = "New Chat",
+        title: String = "Yeni Sohbet",
         taskType: String = "",
         modelName: String = "",
         systemPrompt: String = "",

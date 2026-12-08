@@ -7,7 +7,7 @@ import java.util.UUID
 @Entity(tableName = "conversations")
 data class Conversation(
     @PrimaryKey val id: String = UUID.randomUUID().toString(),
-    val title: String = "New Chat",
+    val title: String = "Yeni Sohbet",
     val taskType: String = "", // "llm_chat", "ask_image", "ask_audio", etc.
     val modelName: String = "",
     val createdAt: Long = System.currentTimeMillis(),

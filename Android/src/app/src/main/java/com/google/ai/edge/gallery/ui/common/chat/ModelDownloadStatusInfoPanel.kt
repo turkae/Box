@@ -101,9 +101,9 @@ fun ModelDownloadStatusInfoPanel(
         exit = scaleOut(targetScale = 0.9f) + fadeOut(),
       ) {
         Text(
-          "Feel free to switch apps or lock your device.\n" +
-            "The download will continue in the background.\n" +
-            "We'll send a notification when it's done.",
+          "Uygulamalar arasında geçiş yapabilir veya cihazınızı kilitleyebilirsiniz.\n" +
+            "İndirme arka planda devam edecek.\n" +
+            "İşlem bittiğinde size bildirim göndereceğiz.",
           style = MaterialTheme.typography.bodyLarge,
           textAlign = TextAlign.Center,
           modifier = Modifier.fillMaxWidth(),

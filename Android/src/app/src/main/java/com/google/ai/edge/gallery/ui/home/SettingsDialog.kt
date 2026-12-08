@@ -136,13 +136,13 @@ fun SettingsDialog(
         // Dialog title and subtitle.
         Column {
           Text(
-            "Settings",
+            "Ayarlar",
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(bottom = 8.dp),
           )
           // Subtitle.
           Text(
-            "App version: ${BuildConfig.VERSION_NAME}",
+            "Uygulama sürümü: ${BuildConfig.VERSION_NAME}",
             style = labelSmallNarrow,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.offset(y = (-6).dp),
@@ -157,7 +157,7 @@ fun SettingsDialog(
           // Theme switcher.
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Theme",
+              "Tema",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             MultiChoiceSegmentedButtonRow {
@@ -203,7 +203,7 @@ fun SettingsDialog(
             verticalArrangement = Arrangement.spacedBy(4.dp),
           ) {
             Text(
-              "HuggingFace access token",
+              "HuggingFace erişim token'ı",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             // Show the start of the token.
@@ -215,18 +215,18 @@ fun SettingsDialog(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
               Text(
-                "Expires at: ${dateFormatter.format(Instant.ofEpochMilli(curHfToken.expiresAtMs))}",
+                "Son geçerlilik: ${dateFormatter.format(Instant.ofEpochMilli(curHfToken.expiresAtMs))}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             } else {
               Text(
-                "Not available",
+                "Mevcut değil",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
               Text(
-                "The token will be automatically retrieved when a gated model is downloaded",
+                "Erişime kısıtlı bir model indirildiğinde token otomatik olarak alınacaktır",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -239,7 +239,7 @@ fun SettingsDialog(
                 },
                 enabled = curHfToken != null,
               ) {
-                Text("Clear")
+                Text("Temizle")
               }
               val handleSaveToken = {
                 modelManagerViewModel.saveAccessToken(
@@ -280,7 +280,7 @@ fun SettingsDialog(
                     Box(modifier = Modifier.padding(start = 16.dp).weight(1f)) {
                       if (customHfToken.isEmpty()) {
                         Text(
-                          "Enter token manually",
+                          "Token'ı elle girin",
                           color = MaterialTheme.colorScheme.onSurfaceVariant,
                           style = MaterialTheme.typography.bodySmall,
                         )
@@ -305,12 +305,12 @@ fun SettingsDialog(
           val dbEncEnabled by BiometricEncryptionManager.isEnabledFlow.collectAsState()
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Biometric lock",
+              "Biyometrik kilit",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             Text(
-              if (dbEncEnabled) "Covered by database encryption — disable that first to use this."
-              else "Require biometric authentication to access the app.",
+              if (dbEncEnabled) "Veritabanı şifrelemesi tarafından kapsanıyor — bunu kullanmak için önce onu devre dışı bırakın."
+              else "Uygulamaya erişmek için biyometrik kimlik doğrulaması iste.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -321,7 +321,7 @@ fun SettingsDialog(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Text(
-                if (biometricLockEnabled.value) "Enabled" else "Disabled",
+                if (biometricLockEnabled.value) "Etkin" else "Devre dışı",
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (dbEncEnabled) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                         else MaterialTheme.colorScheme.onSurface,
@@ -337,50 +337,17 @@ fun SettingsDialog(
             }
           }
 
-          // Box: Allow screenshots toggle
-          Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-            Text(
-              "Allow screenshots",
-              style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
-            )
-            Text(
-              "Allow the app to appear in screenshots and screen recordings. Off by default for privacy.",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            val screenshotsEnabled = remember {
-              mutableStateOf(com.google.ai.edge.gallery.security.AppLockManager.isScreenshotsEnabled())
-            }
-            Row(
-              modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-              horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically,
-            ) {
-              Text(
-                if (screenshotsEnabled.value) "Enabled" else "Disabled",
-                style = MaterialTheme.typography.bodyMedium,
-              )
-              androidx.compose.material3.Switch(
-                checked = screenshotsEnabled.value,
-                onCheckedChange = {
-                  com.google.ai.edge.gallery.security.AppLockManager.setScreenshotsEnabled(context, it)
-                  screenshotsEnabled.value = it
-                },
-              )
-            }
-          }
-
           // Box: Biometric database encryption toggle
           BiometricEncryptionSection(context)
 
           // Box: Offline mode toggle
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Offline mode",
+              "Çevrimdışı mod",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             Text(
-              "Block all network requests. Models must be pre-downloaded.",
+              "Tüm ağ isteklerini engelle. Modellerin önceden indirilmiş olması gerekir.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -391,7 +358,7 @@ fun SettingsDialog(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Text(
-                if (offlineEnabled.value) "Enabled" else "Disabled",
+                if (offlineEnabled.value) "Etkin" else "Devre dışı",
                 style = MaterialTheme.typography.bodyMedium,
               )
               androidx.compose.material3.Switch(
@@ -406,14 +373,14 @@ fun SettingsDialog(
           // Box: Privacy notice
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Privacy",
+              "Gizlilik",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             Text(
-              "Box is a privacy-focused fork of Google AI Edge Gallery. " +
-                "Chat history is encrypted with SQLCipher. " +
-                "Biometric authentication protects app access. " +
-                "Not affiliated with Google.",
+              "Box, Google AI Edge Gallery'nin gizlilik odaklı bir çatalıdır. " +
+                "Sohbet geçmişi SQLCipher ile şifrelenir. " +
+                "Biyometrik kimlik doğrulama uygulama erişimini korur. " +
+                "Google ile bağlantılı değildir.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -422,7 +389,7 @@ fun SettingsDialog(
           // Third party licenses.
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Third-party libraries",
+              "Üçüncü taraf kütüphaneler",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             OutlinedButton(
@@ -433,7 +400,7 @@ fun SettingsDialog(
                 context.startActivity(intent)
               }
             ) {
-              Text("View licenses")
+              Text("Lisansları görüntüle")
             }
           }
 
@@ -443,16 +410,16 @@ fun SettingsDialog(
             verticalArrangement = Arrangement.spacedBy(4.dp),
           ) {
             Text(
-              "About",
+              "Hakkında",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             Text(
-              "Developed by Jegly",
+              "Geliştiren: Jegly",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-              "Box fork version: v1.0.1",
+              "Box çatal sürümü: v1.0.1",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -471,7 +438,7 @@ fun SettingsDialog(
           // Privacy & Legal
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Privacy & Legal",
+              "Gizlilik ve Yasal",
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             // Removed "View App Terms of Service" button
@@ -494,7 +461,7 @@ fun SettingsDialog(
           horizontalArrangement = Arrangement.End,
         ) {
           // Close button
-          Button(onClick = { onDismissed() }) { Text("Close") }
+          Button(onClick = { onDismissed() }) { Text("Kapat") }
         }
       }
     }
@@ -526,11 +493,11 @@ private fun BiometricEncryptionSection(context: Context) {
 
     Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
         Text(
-            "Biometric database encryption",
+            "Biyometrik veritabanı şifrelemesi",
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
         )
         Text(
-            "Protect the database key with biometrics. If your biometrics change, you may lose access to chat history.",
+            "Veritabanı anahtarını biyometri ile koruyun. Biyometrik verileriniz değişirse sohbet geçmişine erişimi kaybedebilirsiniz.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -544,7 +511,7 @@ private fun BiometricEncryptionSection(context: Context) {
                     modifier = Modifier.padding(end = 4.dp),
                 )
                 Text(
-                    "Protected by $hardwareLevel",
+                    "Koruyan: $hardwareLevel",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -563,7 +530,7 @@ private fun BiometricEncryptionSection(context: Context) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                if (isEnabled) "Enabled" else "Disabled",
+                if (isEnabled) "Etkin" else "Devre dışı",
                 style = MaterialTheme.typography.bodyMedium,
             )
             androidx.compose.material3.Switch(
@@ -579,13 +546,13 @@ private fun BiometricEncryptionSection(context: Context) {
     if (showEnableDialog) {
         AlertDialog(
             onDismissRequest = { showEnableDialog = false },
-            title = { Text("Enable biometric encryption?") },
+            title = { Text("Biyometrik şifreleme etkinleştirilsin mi?") },
             text = {
                 Text(
-                    "Your database key will be encrypted with your biometrics. " +
-                    "If you change or remove your biometrics, you will lose access to your chat history.\n\n" +
-                    "Biometric lock will be disabled automatically (database encryption already protects app access).\n\n" +
-                    "Export important chats before enabling."
+                    "Veritabanı anahtarınız biyometrik verilerinizle şifrelenecek. " +
+                    "Biyometrik verilerinizi değiştirir veya kaldırırsanız sohbet geçmişinize erişimi kaybedersiniz.\n\n" +
+                    "Biyometrik kilit otomatik olarak devre dışı bırakılacak (veritabanı şifrelemesi uygulama erişimini zaten korur).\n\n" +
+                    "Etkinleştirmeden önce önemli sohbetleri dışa aktarın."
                 )
             },
             confirmButton = {
@@ -604,15 +571,15 @@ private fun BiometricEncryptionSection(context: Context) {
                             // Biometric lock is redundant when DB encryption is active — disable it.
                             com.google.ai.edge.gallery.security.AppLockManager.setBiometricLockEnabled(context, false)
                         },
-                        onFailure = { _, _ -> statusText = "Authentication failed" },
+                        onFailure = { _, _ -> statusText = "Kimlik doğrulama başarısız" },
                         onError = { _, msg -> statusText = msg.toString() },
                     )
                 }) {
-                    Text("Enable")
+                    Text("Etkinleştir")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showEnableDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showEnableDialog = false }) { Text("İptal") }
             },
         )
     }
@@ -620,8 +587,8 @@ private fun BiometricEncryptionSection(context: Context) {
     if (showDisableDialog) {
         AlertDialog(
             onDismissRequest = { showDisableDialog = false },
-            title = { Text("Disable biometric encryption?") },
-            text = { Text("Authenticate to confirm. The database key will be stored without biometric protection.") },
+            title = { Text("Biyometrik şifreleme devre dışı bırakılsın mı?") },
+            text = { Text("Onaylamak için kimliğinizi doğrulayın. Veritabanı anahtarı biyometrik koruma olmadan saklanacak.") },
             confirmButton = {
                 TextButton(onClick = {
                     showDisableDialog = false
@@ -637,15 +604,15 @@ private fun BiometricEncryptionSection(context: Context) {
                             isEnabled = false
                             hardwareLevel = ""
                         },
-                        onFailure = { _, _ -> statusText = "Authentication failed" },
+                        onFailure = { _, _ -> statusText = "Kimlik doğrulama başarısız" },
                         onError = { _, msg -> statusText = msg.toString() },
                     )
                 }) {
-                    Text("Disable")
+                    Text("Devre dışı bırak")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDisableDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showDisableDialog = false }) { Text("İptal") }
             },
         )
     }
@@ -653,9 +620,9 @@ private fun BiometricEncryptionSection(context: Context) {
 
 private fun themeLabel(theme: Theme): String {
   return when (theme) {
-    Theme.THEME_AUTO -> "Auto"
-    Theme.THEME_LIGHT -> "Light"
-    Theme.THEME_DARK -> "Dark"
-    else -> "Unknown"
+    Theme.THEME_AUTO -> "Otomatik"
+    Theme.THEME_LIGHT -> "Açık"
+    Theme.THEME_DARK -> "Koyu"
+    else -> "Bilinmiyor"
   }
 }

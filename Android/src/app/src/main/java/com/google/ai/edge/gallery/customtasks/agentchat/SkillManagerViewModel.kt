@@ -66,57 +66,57 @@ val TRYOUT_CHIPS: List<SkillTryOutChip> =
   listOf(
     SkillTryOutChip(
       icon = Icons.Outlined.Map,
-      label = "Interactive Map",
-      prompt = "Show me Googleplex on interactive map.",
+      label = "Etkileşimli Harita",
+      prompt = "Googleplex'i etkileşimli haritada göster.",
       skillName = "interactive-map",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Password,
-      label = "Password Generator",
-      prompt = "Generate a strong 20-character password with symbols",
+      label = "Parola Üretici",
+      prompt = "Sembollü, 20 karakterlik güçlü bir parola üret",
       skillName = "password-generator",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Tag,
-      label = "Calculate Hash",
-      prompt = "What is the sha1 hash of \"gemma\"?",
+      label = "Karma Hesapla",
+      prompt = "\"gemma\" metninin sha1 karması nedir?",
       skillName = "calculate-hash",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Savings,
-      label = "Budget Tracker",
-      prompt = "Log $12 for coffee today and show my budget dashboard",
+      label = "Bütçe Takipçisi",
+      prompt = "Bugün kahve için 12 $ kaydet ve bütçe panomu göster",
       skillName = "budget-tracker",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Translate,
-      label = "Translator",
-      prompt = "Translate 'Good morning, how are you?' to Japanese",
+      label = "Çevirmen",
+      prompt = "'Günaydın, nasılsınız?' cümlesini Japoncaya çevir",
       skillName = "translator",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Email,
-      label = "Send Email",
-      prompt = "Send email 'Good morning' to abc@example.com. Content: 'Any plans for tonight?'",
+      label = "E-posta Gönder",
+      prompt = "abc@example.com adresine 'Günaydın' konulu e-posta gönder. İçerik: 'Bu akşam için planın var mı?'",
       skillName = "send-email",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.SentimentVerySatisfied,
-      label = "Track my mood",
+      label = "Ruh halimi takip et",
       prompt =
-        "Log yesterday's mood as 2 because it was raining quite heavily, and log today's mood as 9 because I had a great time playing pickleball again. Then show me my mood dashboard.",
+        "Dün hava çok yağmurlu olduğu için ruh halimi 2 olarak kaydet ve bugün yine harika vakit geçirip pickleball oynadığım için ruh halimi 9 olarak kaydet. Sonra ruh hali panomu göster.",
       skillName = "mood-tracker",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.LocalLibrary,
-      label = "Query Wikipedia",
-      prompt = "Check Wikipedia about Oscars 2026. Tell me who won the best picture.",
+      label = "Vikipedi'yi Sorgula",
+      prompt = "Vikipedi'de 2026 Oscar'larına bak. En iyi film ödülünü kimin kazandığını söyle.",
       skillName = "query-wikipedia",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.QrCode,
-      label = "Generate QR code",
-      prompt = "Generate QR code for https://deepmind.google/models/gemma/",
+      label = "QR kodu oluştur",
+      prompt = "https://deepmind.google/models/gemma/ için QR kodu oluştur",
       skillName = "qr-code",
     ),
   )
@@ -248,7 +248,7 @@ constructor(
         Log.d(TAG, "Fetching skill allowlist from: $url")
         val result =
           getJsonResponse<SkillAllowlist>(url)
-            ?: throw Exception("Failed to fetch or parse JSON from $url")
+            ?: throw Exception("$url adresinden JSON alınamadı veya ayrıştırılamadı")
 
         val allowlist = result.jsonObj
         Log.d(TAG, "Successfully loaded ${allowlist.featuredSkills.size} featured skills.")
@@ -264,7 +264,7 @@ constructor(
         _uiState.update { currentState ->
           currentState.copy(
             loadingSkillAllowlist = false,
-            skillAllowlistError = "Failed to load skill list: ${e.message}",
+            skillAllowlistError = "Beceri listesi yüklenemedi: ${e.message}",
           )
         }
       }
@@ -301,14 +301,14 @@ constructor(
             InputStreamReader(connection.getInputStream()).use { reader -> reader.readText() }
           } catch (e: Exception) {
             Log.e(TAG, "Error fetching SKILL.md from $skillMdUrl", e)
-            val error = "Failed to fetch SKILL.md: ${e.message}"
+            val error = "SKILL.md alınamadı: ${e.message}"
             setValidationError(error)
             onValidationError(error)
             return@launch
           }
 
         if (mdContent.isEmpty()) {
-          val error = "SKILL.md is empty at $skillMdUrl"
+          val error = "SKILL.md boş: $skillMdUrl"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -325,7 +325,7 @@ constructor(
 
         // 4. If conversion failed, report error.
         if (errors.isNotEmpty()) {
-          val error = "Error parsing SKILL.md from $skillMdUrl: ${errors.joinToString(", ")}"
+          val error = "$skillMdUrl adresindeki SKILL.md ayrıştırılırken hata: ${errors.joinToString(", ")}"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -334,7 +334,7 @@ constructor(
         skillProto?.let { skill ->
           // 5. Check if the name already exists. If so, report error.
           if (_uiState.value.skills.any { curSkill -> curSkill.skill.name == skill.name }) {
-            val error = "A skill with the name '${skill.name}' already exists."
+            val error = "'${skill.name}' adlı bir beceri zaten var."
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -416,7 +416,7 @@ constructor(
     val directoryUri = _uiState.value.importDirectoryUri
     if (directoryUri == null) {
       setValidating(false)
-      val error = "No directory URI set."
+      val error = "Dizin URI'si ayarlanmadı."
       setValidationError(error)
       onValidationError(error)
       return
@@ -433,7 +433,7 @@ constructor(
         val skillMdFile = rootFile?.findFile("SKILL.md")
 
         if (skillMdFile == null || !skillMdFile.exists()) {
-          val error = "SKILL.md not found in the selected directory."
+          val error = "Seçilen dizinde SKILL.md bulunamadı."
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -447,7 +447,7 @@ constructor(
             }
           } catch (e: Exception) {
             Log.e(TAG, "Error reading SKILL.md", e)
-            val error = "Failed to read SKILL.md: ${e.message}"
+            val error = "SKILL.md okunamadı: ${e.message}"
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -457,7 +457,7 @@ constructor(
           convertSkillMdToProto(mdContent, builtIn = false, selected = true)
 
         if (errors.isNotEmpty()) {
-          val error = "Error parsing SKILL.md: ${errors.joinToString(", ")}"
+          val error = "SKILL.md ayrıştırılırken hata: ${errors.joinToString(", ")}"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -481,7 +481,7 @@ constructor(
           // Check if the skill already exists.
           if (_uiState.value.skills.any { curSkill -> curSkill.skill.name == skillProto.name }) {
             setValidating(false)
-            val error = "A skill with the name '${skillProto.name}' already exists."
+            val error = "'${skillProto.name}' adlı bir beceri zaten var."
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -490,7 +490,7 @@ constructor(
           val sourceDocumentFile = DocumentFile.fromTreeUri(context, directoryUri)
           if (sourceDocumentFile == null) {
             Log.e(TAG, "Failed to get DocumentFile from URI: $directoryUri")
-            val error = "Failed to access the selected directory."
+            val error = "Seçilen dizine erişilemedi."
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -528,7 +528,7 @@ constructor(
         }
           ?: run {
             // Should not happen if errors is empty, but good to handle.
-            val error = "Unknown error during SKILL.md conversion."
+            val error = "SKILL.md dönüştürülürken bilinmeyen hata."
             setValidationError(error)
             onValidationError(error)
           }
@@ -773,7 +773,7 @@ constructor(
     val errors = mutableListOf<String>()
 
     if (parts.size < 3) {
-      errors.add("Invalid format: Expected at least two '---' sections.")
+      errors.add("Geçersiz biçim: En az iki '---' bölümü bekleniyordu.")
       return Pair(null, errors)
     }
 
@@ -812,10 +812,10 @@ constructor(
     }
 
     if (name.isNullOrEmpty()) {
-      errors.add("Missing or empty 'name' in the header.")
+      errors.add("Başlıkta 'name' eksik veya boş.")
     }
     if (description.isNullOrEmpty()) {
-      errors.add("Missing or empty 'description' in the header.")
+      errors.add("Başlıkta 'description' eksik veya boş.")
     }
 
     // Part 2: Instructions (index 2 onwards)
@@ -863,7 +863,7 @@ constructor(
 
           // Check for name conflict
           if (_uiState.value.skills.any { it.skill.name == name }) {
-            val error = "A skill with the name '${name}' already exists."
+            val error = "'${name}' adlı bir beceri zaten var."
             Log.w(TAG, error)
             onError(error)
             return@launch
@@ -919,7 +919,7 @@ constructor(
           val newSkillMdFile = File(newSkillDestDir, "SKILL.md")
 
           if (existingSkill.builtIn) {
-            onError("Cannot edit built-in skills.")
+            onError("Yerleşik beceriler düzenlenemez.")
             return@launch
           }
 
@@ -930,7 +930,7 @@ constructor(
 
             // Check for name conflict with the new name
             if (_uiState.value.skills.any { it.skill.name == normalizedNewName }) {
-              val error = "A skill with the name '${normalizedNewName}' already exists."
+              val error = "'${normalizedNewName}' adlı bir beceri zaten var."
               Log.w(TAG, error)
               onError(error)
               return@launch
@@ -944,7 +944,7 @@ constructor(
               )
               if (!oldSkillDestDir.renameTo(newSkillDestDir)) {
                 val error =
-                  "Failed to rename skill directory from ${oldSkillDestDir.name} to ${newSkillDestDir.name}."
+                  "Beceri dizini ${oldSkillDestDir.name} adından ${newSkillDestDir.name} adına yeniden adlandırılamadı."
                 Log.e(TAG, error)
                 onError(error)
                 return@launch
@@ -990,7 +990,7 @@ constructor(
         }
       } catch (e: Exception) {
         Log.e(TAG, "Error saving skill edit", e)
-        onError("Failed to save skill: ${e.message}")
+        onError("Beceri kaydedilemedi: ${e.message}")
       }
     }
   }
@@ -1126,7 +1126,7 @@ fun getDisplayName(context: Context, uri: Uri): String {
   } catch (e: Exception) {
     // Ignore
   }
-  return name.ifEmpty { uri.path?.substringAfterLast('/') ?: "Unknown" }
+  return name.ifEmpty { uri.path?.substringAfterLast('/') ?: "Bilinmiyor" }
 }
 
 fun decodeBase64ToBitmap(base64String: String): Bitmap? {

@@ -83,7 +83,7 @@ fun WhisperScreen(
         if (!modelReady) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    "Download and initialize a Whisper model to get started",
+                    "Başlamak için bir Whisper modeli indirin ve başlatın",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -112,10 +112,10 @@ fun WhisperScreen(
                         containerColor = MaterialTheme.colorScheme.error,
                     ),
                 ) {
-                    Icon(Icons.Outlined.Stop, contentDescription = "Stop", modifier = Modifier.size(36.dp))
+                    Icon(Icons.Outlined.Stop, contentDescription = "Durdur", modifier = Modifier.size(36.dp))
                 }
                 Text(
-                    "Recording… tap to stop",
+                    "Kaydediliyor… durdurmak için dokunun",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                     fontWeight = FontWeight.SemiBold,
@@ -135,11 +135,11 @@ fun WhisperScreen(
                         containerColor = MaterialTheme.colorScheme.primary,
                     ),
                 ) {
-                    Icon(Icons.Outlined.Mic, contentDescription = "Record", modifier = Modifier.size(36.dp))
+                    Icon(Icons.Outlined.Mic, contentDescription = "Kaydet", modifier = Modifier.size(36.dp))
                 }
                 Text(
-                    if (!hasPermission) "Tap to grant microphone permission"
-                    else "Tap to start recording",
+                    if (!hasPermission) "Mikrofon izni vermek için dokunun"
+                    else "Kaydı başlatmak için dokunun",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -160,17 +160,17 @@ fun WhisperScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Transcript", style = MaterialTheme.typography.labelMedium,
+                        Text("Döküm", style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary)
                         Row {
                             IconButton(onClick = {
                                 clipboard.setText(AnnotatedString(uiState.transcript))
                             }) {
-                                Icon(Icons.Outlined.ContentCopy, contentDescription = "Copy",
+                                Icon(Icons.Outlined.ContentCopy, contentDescription = "Kopyala",
                                     modifier = Modifier.size(18.dp))
                             }
                             IconButton(onClick = { viewModel.clearTranscript() }) {
-                                Icon(Icons.Outlined.Delete, contentDescription = "Clear",
+                                Icon(Icons.Outlined.Delete, contentDescription = "Temizle",
                                     modifier = Modifier.size(18.dp))
                             }
                         }

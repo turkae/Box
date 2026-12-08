@@ -358,7 +358,7 @@ private fun ContextWindowIndicator(model: Model, viewModel: LlmChatViewModelBase
       horizontalArrangement = Arrangement.SpaceBetween,
     ) {
       Text(
-        "Context",
+        "Bağlam",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
       )

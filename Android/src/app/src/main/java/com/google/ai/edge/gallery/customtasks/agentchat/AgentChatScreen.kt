@@ -373,14 +373,14 @@ fun AgentChatScreen(
             )
             Text(
               buildAnnotatedString {
-                append("Use specialized, high-order reasoning by loading different skills or ")
+                append("Uzmanlaşmış, üst düzey akıl yürütmeyi farklı becerileri yükleyerek veya ")
                 append(
                   buildTrackableUrlAnnotatedString(
                     url = "https://github.com/google-ai-edge/gallery/tree/main/skills",
-                    linkText = "creating\u00A0your\u00A0own",
+                    linkText = "kendi\u00A0becerilerinizi\u00A0oluşturarak",
                   )
                 )
-                append(".\n\nTry tapping a sample prompt below to see Agent Skills in action!")
+                append(".\n\nAjan Becerilerini iş başında görmek için aşağıdaki örnek istemlerden birine dokunmayı deneyin!")
               },
               style =
                 MaterialTheme.typography.headlineSmall.copy(fontSize = 16.sp, lineHeight = 22.sp),
@@ -487,7 +487,7 @@ fun AgentChatScreen(
   if (showAlertForDisabledSkill) {
     AlertDialog(
       onDismissRequest = { showAlertForDisabledSkill = false },
-      title = { Text("The \"$disabledSkillName\" skill is currently disabled") },
+      title = { Text("\"$disabledSkillName\" becerisi şu anda devre dışı") },
       text = { Text(stringResource(R.string.enable_skill_dialog_content)) },
       confirmButton = {
         Button(onClick = { showAlertForDisabledSkill = false }) {
@@ -509,24 +509,24 @@ private fun updateProgressPanel(viewModel: LlmChatViewModel, model: Model, agent
     lastProgressPanelMessage != null &&
       lastProgressPanelMessage is ChatMessageCollapsableProgressPanel
   ) {
-    if (lastProgressPanelMessage.title.startsWith("Loading")) {
+    if (lastProgressPanelMessage.title.endsWith("yükleniyor")) {
       agentTools.sendAgentAction(
         SkillProgressAgentAction(
-          label = lastProgressPanelMessage.title.replace("Loading", "Loaded"),
+          label = lastProgressPanelMessage.title.replace("yükleniyor", "yüklendi"),
           inProgress = false,
         )
       )
-    } else if (lastProgressPanelMessage.title.startsWith("Calling")) {
+    } else if (lastProgressPanelMessage.title.endsWith("çağrılıyor")) {
       agentTools.sendAgentAction(
         SkillProgressAgentAction(
-          label = lastProgressPanelMessage.title.replace("Calling", "Called"),
+          label = lastProgressPanelMessage.title.replace("çağrılıyor", "çağrıldı"),
           inProgress = false,
         )
       )
-    } else if (lastProgressPanelMessage.title.startsWith("Executing")) {
+    } else if (lastProgressPanelMessage.title.endsWith("yürütülüyor")) {
       agentTools.sendAgentAction(
         SkillProgressAgentAction(
-          label = lastProgressPanelMessage.title.replace("Executing", "Executed"),
+          label = lastProgressPanelMessage.title.replace("yürütülüyor", "yürütüldü"),
           inProgress = false,
         )
       )

@@ -64,8 +64,8 @@ object LlamaCppModelHelper : LlmModelHelper {
                 onDone("")
             },
             onError = { e ->
-                Log.e(TAG, "Failed to load GGUF model", e)
-                onDone(e.message ?: "Failed to load GGUF model")
+                Log.e(TAG, "GGUF modeli yüklenemedi", e)
+                onDone(e.message ?: "GGUF modeli yüklenemedi")
             }
         )
     }
@@ -124,7 +124,7 @@ object LlamaCppModelHelper : LlmModelHelper {
     ) {
         val engine = engines[model.name]
         if (engine == null || !engine.isModelLoaded.get()) {
-            onError("llama.cpp engine not initialized for ${model.name}")
+            onError("${model.name} için llama.cpp motoru başlatılmadı")
             return
         }
 
@@ -146,8 +146,8 @@ object LlamaCppModelHelper : LlmModelHelper {
                 resultListener("", true, null)
             },
             onError = { e ->
-                Log.e(TAG, "Inference error", e)
-                onError(e.message ?: "Inference error")
+                Log.e(TAG, "Çıkarım hatası", e)
+                onError(e.message ?: "Çıkarım hatası")
             }
         )
     }

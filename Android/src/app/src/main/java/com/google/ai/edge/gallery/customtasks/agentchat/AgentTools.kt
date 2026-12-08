@@ -58,23 +58,23 @@ class AgentTools() : ToolSet {
         if (skill != null) {
           "---\nname: ${skill.name}\ndescription: ${skill.description}\n---\n\n${skill.instructions}"
         } else {
-          "Skill not found"
+          "Beceri bulunamadı"
         }
       Log.d(TAG, "load skill. Skill content:\n$skillContent")
       if (skill != null) {
         _actionChannel.send(
           SkillProgressAgentAction(
-            label = "Loading skill \"$skillName\"",
+            label = "\"$skillName\" becerisi yükleniyor",
             inProgress = true,
-            addItemTitle = "Load \"${skill.name}\"",
-            addItemDescription = "Description: ${skill.description}",
+            addItemTitle = "\"${skill.name}\" becerisini yükle",
+            addItemDescription = "Açıklama: ${skill.description}",
             customData = skill,
           )
         )
       } else {
         _actionChannel.send(
           SkillProgressAgentAction(
-            label = "Failed to load skill \"$skillName\"",
+            label = "\"$skillName\" becerisi yüklenemedi",
             inProgress = false,
           )
         )
@@ -108,12 +108,12 @@ class AgentTools() : ToolSet {
       if (skill == null) {
         _actionChannel.send(
           SkillProgressAgentAction(
-            label = "Failed to call skill \"$scriptName\"",
+            label = "\"$scriptName\" becerisi çağrılamadı",
             inProgress = false,
           )
         )
         return@runBlocking mapOf(
-          "error" to "Skill \"${scriptName}\" not found",
+          "error" to "\"${scriptName}\" becerisi bulunamadı",
           "status" to "failed",
         )
       }
@@ -128,10 +128,10 @@ class AgentTools() : ToolSet {
         if (savedSecret == null || savedSecret.isEmpty()) {
           val action =
             AskInfoAgentAction(
-              dialogTitle = "Enter secret",
+              dialogTitle = "Gizli anahtarı girin",
               fieldLabel =
                 skill.requireSecretDescription.ifEmpty {
-                  "The JS script needs a secret (API key / token) to proceed:"
+                  "Devam etmek için JS betiğinin bir gizli anahtara (API anahtarı / token) ihtiyacı var:"
                 },
             )
           _actionChannel.send(action)
@@ -161,10 +161,10 @@ class AgentTools() : ToolSet {
       // Update progress.
       _actionChannel.send(
         SkillProgressAgentAction(
-          label = "Calling JS script \"${skillName}/${scriptName}\"",
+          label = "\"${skillName}/${scriptName}\" JS betiği çağrılıyor",
           inProgress = true,
-          addItemTitle = "Call JS script: \"${skillName}/${scriptName}\"",
-          addItemDescription = "- URL: ${url.replace(LOCAL_URL_BASE, "")}\n- Data: $data",
+          addItemTitle = "\"${skillName}/${scriptName}\" JS betiğini çağır",
+          addItemDescription = "- URL: ${url.replace(LOCAL_URL_BASE, "")}\n- Veri: $data",
           customData = skill,
         )
       )
@@ -233,10 +233,10 @@ class AgentTools() : ToolSet {
       Log.d(TAG, "Run intent. Intent: '$intent', parameters: '$parameters'")
       _actionChannel.send(
         SkillProgressAgentAction(
-          label = "Executing intent \"$intent\"",
+          label = "\"$intent\" intent'i yürütülüyor",
           inProgress = true,
-          addItemTitle = "Execute intent \"$intent\"",
-          addItemDescription = "Parameters: $parameters",
+          addItemTitle = "\"$intent\" intent'ini yürüt",
+          addItemDescription = "Parametreler: $parameters",
         )
       )
       if (IntentHandler.handleAction(context, intent, parameters)) {

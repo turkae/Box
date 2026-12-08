@@ -149,61 +149,61 @@ private val PROMPT_TEMPLATES =
   listOf(
     PromptTemplate(
       labelResId = R.string.prompt_template_label_flash_on,
-      prompt = "Turn on flashlight",
+      prompt = "El fenerini aç",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_flash_off,
-      prompt = "Turn off flashlight",
+      prompt = "El fenerini kapat",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_create_contact,
       prompt =
-        "Create contact John Smith with email address js@example.com and phone number 123 456 7890.",
+        "js@example.com e-posta adresi ve 123 456 7890 telefon numarasıyla Ahmet Yılmaz adında bir kişi oluştur.",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_send_email,
       prompt =
-        "Send an email to js@example.com with subject \"Meeting\" and body \"Hi John, let's meet at 3pm tomorrow.\"",
+        "js@example.com adresine konusu \"Toplantı\" ve metni \"Merhaba Ahmet, yarın saat 15:00'te buluşalım.\" olan bir e-posta gönder",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_create_calendar_event,
-      prompt = "Create a calendar event at 2:30pm tomorrow for \"team meeting\"",
+      prompt = "Yarın saat 14:30 için \"ekip toplantısı\" adlı bir takvim etkinliği oluştur",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_show_location_on_map,
-      prompt = "Show Googleplex on map",
+      prompt = "Googleplex'i haritada göster",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_open_wifi_settings,
-      prompt = "Open WIFI settings",
+      prompt = "Wi-Fi ayarlarını aç",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_set_alarm,
-      prompt = "Set an alarm for 7:30am",
+      prompt = "Sabah 07:30 için alarm kur",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_set_timer,
-      prompt = "Set a 5 minute timer",
+      prompt = "5 dakikalık zamanlayıcı kur",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_dial_number,
-      prompt = "Call 555-123-4567",
+      prompt = "555-123-4567 numarasını ara",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_send_sms,
-      prompt = "Text 555-123-4567 saying I'm on my way",
+      prompt = "555-123-4567 numarasına yoldayım yaz ve SMS gönder",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_open_url,
-      prompt = "Open google.com in the browser",
+      prompt = "Tarayıcıda google.com'u aç",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_open_bluetooth_settings,
-      prompt = "Open Bluetooth settings",
+      prompt = "Bluetooth ayarlarını aç",
     ),
     PromptTemplate(
       labelResId = R.string.prompt_template_label_open_sound_settings,
-      prompt = "Open sound settings",
+      prompt = "Ses ayarlarını aç",
     ),
   )
 

@@ -143,7 +143,7 @@ object LlmChatModelHelper : LlmModelHelper {
       ExperimentalFlags.enableConversationConstrainedDecoding = false
       model.instance = LlmModelInstance(engine = engine, conversation = conversation)
     } catch (e: Exception) {
-      onDone(cleanUpMediapipeTaskErrorMessage(e.message ?: "Unknown error"))
+      onDone(cleanUpMediapipeTaskErrorMessage(e.message ?: "Bilinmeyen hata"))
       return
     }
     onDone("")
@@ -253,7 +253,7 @@ object LlmChatModelHelper : LlmModelHelper {
   ) {
     val instance = model.instance as? LlmModelInstance
     if (instance == null) {
-      onError("LlmModelInstance is not initialized.")
+      onError("LlmModelInstance başlatılmadı.")
       return
     }
 
@@ -293,7 +293,7 @@ object LlmChatModelHelper : LlmModelHelper {
             resultListener("", true, null)
           } else {
             Log.e(TAG, "onError", throwable)
-            onError("Error: ${throwable.message}")
+            onError("Hata: ${throwable.message}")
           }
         }
       },

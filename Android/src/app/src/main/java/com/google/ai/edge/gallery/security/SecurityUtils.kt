@@ -110,7 +110,7 @@ object SecurityUtils {
     fun getDatabasePassphrase(context: Context): ByteArray {
         if (BiometricEncryptionManager.isEnabled(context)) {
             return PassphraseHolder.get()
-                ?: throw IllegalStateException("Database locked: biometric authentication required")
+                ?: throw IllegalStateException("Veritabanı kilitli: biyometrik kimlik doğrulama gerekli")
         }
         return getOrCreatePlainPassphrase(context)
     }

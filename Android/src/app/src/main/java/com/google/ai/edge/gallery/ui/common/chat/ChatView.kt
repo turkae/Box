@@ -280,7 +280,7 @@ fun ChatView(
                     model = selectedModel,
                     message =
                       ChatMessageInfo(
-                        content = "Live camera session ended. Average FPS: $averageFps"
+                        content = "Canlı kamera oturumu sona erdi. Ortalama FPS: $averageFps"
                       ),
                   )
                 },

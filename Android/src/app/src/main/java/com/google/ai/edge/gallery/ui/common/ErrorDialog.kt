@@ -41,7 +41,7 @@ fun ErrorDialog(error: String, onDismiss: () -> Unit) {
       ) {
         // Title
         Text(
-          "Error",
+          "Hata",
           style = MaterialTheme.typography.titleLarge,
           modifier = Modifier.padding(bottom = 8.dp),
         )
@@ -54,7 +54,7 @@ fun ErrorDialog(error: String, onDismiss: () -> Unit) {
         )
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-          Button(onClick = onDismiss) { Text("Close") }
+          Button(onClick = onDismiss) { Text("Kapat") }
         }
       }
     }

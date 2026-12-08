@@ -63,9 +63,9 @@ data class ExampleCustomTaskModelInstance(val content: String)
  * These keys are used to uniquely identify and retrieve values for configurable parameters within a
  * model.
  */
-val EXAMPLE_CUSTOM_TASK_CONFIG_KEY_FONT_SIZE = ConfigKey(id = "font_size", label = "Font size")
+val EXAMPLE_CUSTOM_TASK_CONFIG_KEY_FONT_SIZE = ConfigKey(id = "font_size", label = "Yazı tipi boyutu")
 val EXAMPLE_CUSTOM_TASK_CONFIG_KEY_MAX_CHAR_COUNT =
-  ConfigKey(id = "max_char_count", label = "Max character count")
+  ConfigKey(id = "max_char_count", label = "Azami karakter sayısı")
 
 /**
  * A list of configurable parameters for the `ExampleCustomTask`'s models.
@@ -132,7 +132,7 @@ fun ExampleCustomTaskScreen(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.padding(16.dp),
       ) {
-        Text("Text color: ")
+        Text("Metin rengi: ")
         for (color in colors) {
           Box(
             modifier =

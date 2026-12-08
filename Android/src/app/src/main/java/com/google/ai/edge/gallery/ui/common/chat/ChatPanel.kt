@@ -455,12 +455,12 @@ fun ChatPanel(
                       LatencyText(message = message)
                       if (message is ChatMessageText && message.content.isNotEmpty() && !uiState.inProgress && showCopyButton) {
                         MessageActionButton(
-                          label = "Copy",
+                          label = "Kopyala",
                           icon = Icons.Outlined.ContentCopy,
                           onClick = {
                             clipboardManager.setText(AnnotatedString(message.content))
                             showCopyButton = false
-                            scope.launch { snackbarHostState.showSnackbar("Copied") }
+                            scope.launch { snackbarHostState.showSnackbar("Kopyalandı") }
                           },
                         )
                       }

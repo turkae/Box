@@ -86,8 +86,8 @@ class TinyGardenTask @Inject constructor() : CustomTask {
       id = BuiltInTaskId.LLM_TINY_GARDEN,
       label = "Tiny Garden",
       description =
-        "Use natural language to plant, water, and harvest in this fully offline mini-game.\n\nNote: This is powered by the experimental FunctionGemma model optimized for latency. Due to its compact size (270M), it works well on simple instructions but responses may vary to more complex interactions.",
-      shortDescription = "Use natural language to plant",
+        "Bu tamamen çevrimdışı mini oyunda doğal dil kullanarak ekin, sulayın ve hasat edin.\n\nNot: Bu oyun, gecikme için optimize edilmiş deneysel FunctionGemma modeliyle çalışır. Küçük boyutu (270M) nedeniyle basit talimatlarda iyi çalışır, ancak daha karmaşık etkileşimlerde yanıtlar değişebilir.",
+      shortDescription = "Ekmek için doğal dil kullanın",
       docUrl = "https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md",
       sourceCodeUrl =
         "https://github.com/google-ai-edge/gallery/blob/main/Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/tinygarden",

@@ -708,13 +708,13 @@ constructor(
   private fun createImportedSdModel(fileName: String, fileSize: Long): Model =
     Model(
       name = fileName,
-      info = "Imported SD GGUF model",
+      info = "İçe aktarılan SD GGUF modeli",
       url = "",
       sizeInBytes = fileSize,
       downloadFileName = "$SD_IMPORTS_DIR/$fileName",
       configs = mutableListOf(
         NumberSliderConfig(
-          key = ConfigKey("sd_steps", "Steps"),
+          key = ConfigKey("sd_steps", "Adım sayısı"),
           sliderMin = 1f, sliderMax = 50f, defaultValue = 20f,
           valueType = ValueType.INT, needReinitialization = false,
         ),
@@ -778,7 +778,7 @@ constructor(
       onTokenRequested(
         TokenRequestResult(
           status = TokenRequestResultType.FAILED,
-          errorMessage = "Empty auth result",
+          errorMessage = "Boş kimlik doğrulama sonucu",
         )
       )
       return
@@ -796,11 +796,11 @@ constructor(
           tokenEx ->
           if (tokenResponse != null) {
             if (tokenResponse.accessToken == null) {
-              errorMessage = "Empty access token"
+              errorMessage = "Boş erişim token'ı"
             } else if (tokenResponse.refreshToken == null) {
-              errorMessage = "Empty refresh token"
+              errorMessage = "Boş yenileme token'ı"
             } else if (tokenResponse.accessTokenExpirationTime == null) {
-              errorMessage = "Empty expiration time"
+              errorMessage = "Boş son kullanma zamanı"
             } else {
               // Token exchange successful. Store the tokens securely
               Log.d(TAG, "Token exchange successful. Storing tokens...")
@@ -813,9 +813,9 @@ constructor(
               Log.d(TAG, "Token successfully saved.")
             }
           } else if (tokenEx != null) {
-            errorMessage = "Token exchange failed: ${tokenEx.message}"
+            errorMessage = "Token değişimi başarısız: ${tokenEx.message}"
           } else {
-            errorMessage = "Token exchange failed"
+            errorMessage = "Token değişimi başarısız"
           }
           if (errorMessage == null) {
             onTokenRequested(TokenRequestResult(status = TokenRequestResultType.SUCCEEDED))
@@ -955,7 +955,7 @@ constructor(
           _uiState.update {
             uiState.value.copy(
               loadingModelAllowlist = false,
-              loadingModelAllowlistError = "Failed to load model list"
+              loadingModelAllowlistError = "Model listesi yüklenemedi"
             )
           }
           return@launch
@@ -1062,7 +1062,7 @@ constructor(
         _uiState.update {
           uiState.value.copy(
             loadingModelAllowlist = false,
-            loadingModelAllowlistError = "An unexpected error occurred while loading model list"
+            loadingModelAllowlistError = "Model listesi yüklenirken beklenmeyen bir hata oluştu"
           )
         }
       }
