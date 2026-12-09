@@ -160,9 +160,10 @@ kotlin {
   }
 }
 
-// Hilt/Dagger'ın kapt işlemcisi eski kotlin-metadata-jvm (2.4.0) getiriyor; Kotlin 2.5.0
-// metadata'sını okuyabilmesi için kapt sınıf yollarında Kotlin sürümüne sabitle.
-configurations.matching { it.name.startsWith("kapt") }.configureEach {
+// Hilt/Dagger işlemcileri (kapt ve hiltJavaCompile dahil) eski kotlin-metadata-jvm (2.4.0)
+// getiriyor; Kotlin 2.5.0 metadata'sını okuyabilmesi için tüm yapılandırmalarda Kotlin
+// sürümüne sabitle.
+configurations.configureEach {
   resolutionStrategy.eachDependency {
     if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
       useVersion(libs.versions.kotlin.get())
